@@ -178,6 +178,9 @@ def main() -> int:
     p = sub.add_parser("buzzer"); p.add_argument("action", choices=["BEEP", "SILENCE", "LOCATE"]); p.add_argument("--duration-ms", type=int, default=None)
     p = sub.add_parser("alarm"); p.add_argument("armed", choices=["true", "false"])
     p = sub.add_parser("raw"); p.add_argument("kind"); p.add_argument("payload"); p.add_argument("--retain", action="store_true")
+    p.add_argument("--keep-retained", action="store_true",
+                   help="leave the retained message on the broker (C-06: reset the board, it must reject the replay)")
+    p = sub.add_parser("clear-retained"); p.add_argument("kind")
     sub.add_parser("negative")
     p = sub.add_parser("trials"); p.add_argument("-n", type=int, default=10); p.add_argument("--gap", type=float, default=1.5)
     args = ap.parse_args()
@@ -203,8 +206,13 @@ def main() -> int:
         except (json.JSONDecodeError, AttributeError):
             cid = None
         show(*cl.send(args.kind, args.payload, cmd_id=cid, retain=args.retain))
-        if args.retain:   # clear the retained message again so it cannot linger on the broker
+        # A live subscriber receives RETAIN=0 (MQTT 3.1.1 section 3.3.1.3); only the replay after the
+        # board reconnects carries RETAIN=1. Clear the message unless the replay test needs it.
+        if args.retain and not args.keep_retained:
             cl.c.publish(f"{cl.root}/cmd/{args.kind}", b"", qos=1, retain=True).wait_for_publish(3)
+    elif args.cmd == "clear-retained":
+        cl.c.publish(f"{cl.root}/cmd/{args.kind}", b"", qos=1, retain=True).wait_for_publish(3)
+        print(f"cleared retained message on {cl.root}/cmd/{args.kind}")
     elif args.cmd == "negative":
         negative_suite(cl)
     elif args.cmd == "trials":

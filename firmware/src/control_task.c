@@ -35,8 +35,10 @@ static TimerHandle_t s_local_timer;
 static uint32_t s_local_until;
 
 /* scenario conditions (from events) */
-static bool     c_temp, c_rh, c_door, c_tilt, c_door_silenced, c_door_too_long_sent;
-static uint32_t c_door_since, c_last_shock, c_last_reminder;
+static bool     c_temp, c_rh, c_door, c_tilt, c_door_silenced, c_door_too_long_sent, c_alarm_silenced;
+static uint32_t c_door_since, c_last_shock, c_last_reminder, c_last_alarm_beep;
+static const uint16_t PAT_WARN[]  = {60, 120, 60};
+static const uint16_t PAT_ALARM[] = {200, 100, 200, 100, 200};
 
 /* buzzer pattern engine: seg[] = on, off, on, off, ... (ms) */
 static uint16_t s_seg[8];
@@ -209,22 +211,26 @@ static void forward_event(uint8_t type, float value, uint32_t tick)
     xQueueSend(qOutbound, &m, 0);
 }
 
+static void alarm_raised(uint32_t now)
+{
+    c_alarm_silenced = false;     /* a new alarm re-enables the sound after an earlier silence */
+    c_last_alarm_beep = now;
+}
+
 static void handle_event(uint8_t type, float value, uint32_t tick, uint32_t now)
 {
-    static const uint16_t warn[] = {60, 120, 60};
-    static const uint16_t alarm[] = {200, 100, 200, 100, 200};
     switch (type) {
-    case EV_TEMP_HIGH: c_temp = true; if (s_armed) buz_play(BUZ_WARN, warn, 3, now); break;
+    case EV_TEMP_HIGH: c_temp = true; alarm_raised(now); if (s_armed) buz_play(BUZ_WARN, PAT_WARN, 3, now); break;
     case EV_TEMP_OK:   c_temp = false; break;
-    case EV_RH_HIGH:   c_rh = true; if (s_armed) buz_play(BUZ_WARN, warn, 3, now); break;
+    case EV_RH_HIGH:   c_rh = true; alarm_raised(now); if (s_armed) buz_play(BUZ_WARN, PAT_WARN, 3, now); break;
     case EV_RH_OK:     c_rh = false; break;
     case EV_DOOR_OPEN:
         c_door = true; c_door_since = now; c_last_reminder = 0;
         c_door_silenced = false; c_door_too_long_sent = false;
         break;
     case EV_DOOR_CLOSED: c_door = false; break;
-    case EV_SHOCK: c_last_shock = now ? now : 1u; if (s_armed) buz_play(BUZ_ALARM, alarm, 5, now); break;
-    case EV_TILT:  c_tilt = true; if (s_armed) buz_play(BUZ_ALARM, alarm, 5, now); break;
+    case EV_SHOCK: c_last_shock = now ? now : 1u; alarm_raised(now); if (s_armed) buz_play(BUZ_ALARM, PAT_ALARM, 5, now); break;
+    case EV_TILT:  c_tilt = true; alarm_raised(now); if (s_armed) buz_play(BUZ_ALARM, PAT_ALARM, 5, now); break;
     case EV_TILT_CLEAR: c_tilt = false; break;
     default: break;
     }
@@ -248,8 +254,28 @@ static void door_reminder(uint32_t now)
     }
 }
 
+/* Tilt and temperature/humidity alarms keep sounding while the condition lasts, until RIGHT
+ * or a remote SILENCE. A new alarm event re-enables the sound (alarm_raised). */
+static void alarm_repeat(uint32_t now)
+{
+    if (!s_armed || c_alarm_silenced) return;
+    if (c_tilt) {
+        if ((now - c_last_alarm_beep) >= ALARM_REPEAT_MS) {
+            c_last_alarm_beep = now;
+            buz_play(BUZ_ALARM, PAT_ALARM, 5, now);
+        }
+    } else if (c_temp || c_rh) {
+        if ((now - c_last_alarm_beep) >= WARN_REPEAT_MS) {
+            c_last_alarm_beep = now;
+            buz_play(BUZ_WARN, PAT_WARN, 3, now);
+        }
+    }
+}
+
 /* ---------------- buttons ---------------- */
 static uint32_t s_btn_last[4];
+static uint32_t s_btn_up_since[4];   /* tick the button was last seen go up; 0 = held down */
+static const uint16_t BTN_PINS[4] = {BTN_LEFT_PIN, BTN_RIGHT_PIN, BTN_UP_PIN, BTN_DOWN_PIN};
 static bool     s_down_held, s_down_long_done;
 static uint32_t s_down_t0;
 
@@ -257,6 +283,9 @@ static bool debounce(int i, uint16_t pin, uint32_t now)
 {
     if ((now - s_btn_last[i]) < 200u) return false;
     if (!board_button_pressed(pin)) return false;   /* glitch / bounce */
+    /* contact bounce on release also makes falling edges: a real press needs the button
+     * to have been up for BTN_RELEASE_MS first */
+    if (s_btn_up_since[i] == 0u || (now - s_btn_up_since[i]) < BTN_RELEASE_MS) return false;
     s_btn_last[i] = now;
     return true;
 }
@@ -273,7 +302,7 @@ static void handle_buttons(uint32_t bits, uint32_t now)
     }
     if ((bits & CTL_BIT_BTN_RIGHT) && debounce(1, BTN_RIGHT_PIN, now)) {
         buz_stop();
-        c_door_silenced = true;
+        c_door_silenced = true; c_alarm_silenced = true;
         local_take(now);
         log_printf("button RIGHT: silence (LOCAL)");
         forward_event(EV_BUTTON, 2.0f, now);
@@ -309,6 +338,10 @@ static void handle_buttons(uint32_t bits, uint32_t now)
                 forward_event(EV_BUTTON, 4.0f, now);
             }
         }
+    }
+    for (int i = 0; i < 4; i++) {      /* track how long each button has been up */
+        if (board_button_pressed(BTN_PINS[i])) s_btn_up_since[i] = 0u;
+        else if (s_btn_up_since[i] == 0u) s_btn_up_since[i] = now ? now : 1u;
     }
 }
 
@@ -578,7 +611,7 @@ static void handle_cmd(const control_in_t *m, uint32_t t_deq)
                 buz_play(BUZ_LOCATE, loc, 5, now);
             } else {
                 buz_stop();
-                c_door_silenced = true;
+                c_door_silenced = true; c_alarm_silenced = true;
             }
             if (!keep_local && action != 1) s_owner = OWNER_REMOTE;
             break;
@@ -639,6 +672,7 @@ void ControlTask(void *arg)
             }
         }
         door_reminder(now);
+        alarm_repeat(now);
         buz_update(now);
         led_update(now);
 

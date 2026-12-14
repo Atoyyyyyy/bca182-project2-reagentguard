@@ -134,6 +134,8 @@ Remote control: "focus mode" indicator, break-reminder buzzer, display page.
 | `RH_HIGH_PCT` | **90 %RH** (v0.3; was 70) | 2 %RH | Measured room baseline was 83.6 %RH (tropical climate), so 70 %RH would alarm constantly. Demo: breathe on the sensor |
 | `DOOR_OPEN_LUX` | **10 lux** (calibrated 2026-12-14) | 2 consecutive samples | Measured: room light 0.3–0.7 lux at the sensor, phone torch 19.7–27.3 lux. The demo simulates "door opened" with the torch. Re-calibrate inside a real cabinet |
 | `DOOR_OPEN_TOO_LONG_S` | 60 s | — | Starts a reminder beep every 10 s |
+| `ALARM_REPEAT_MS` | 2 s (v0.3) | — | `TILT` alarm burst repeats while tilted, until RIGHT or remote `SILENCE`. Added after the hardware demo: a single 0.8 s burst ended before anyone could press RIGHT |
+| `WARN_REPEAT_MS` | 10 s (v0.3) | — | `TEMP_HIGH` / `RH_HIGH` warning chirp repeats until silenced or the value returns below the hysteresis band |
 | `PROX_NEAR` | **150 counts** (calibrated 2026-12-14) | 2 consecutive samples | Measured: idle 0–10, hand hovering 2–3 cm ≈ 20, palm over the sensor 298–343. So "near" means a hand within about 1 cm |
 | `SHOCK_G` | 0.5 g deviation from 1 g | 2 s lockout | Evaluated on each 20 ms motion sample |
 | `TILT_DEG` | 15° from the calibrated rest vector | Sustained 2 s | Rest vector is captured at boot or with a long press |
@@ -606,7 +608,7 @@ All commands share an envelope: `v` (=1), `cmd_id` (1–32 chars `[A-Za-z0-9_-]`
 |---|---|---|---|---|
 | C1 | `cmd/indicator` | `mode` (req.), `blink_ms` (opt.) | `mode` ∈ {`OFF`, `ON`, `BLINK`, `AUTO`}. `blink_ms` 100–2000, only with `BLINK` | Sets the LED mode. `AUTO` returns the LED to status display |
 | C2 | `cmd/buzzer` | `action` (req.), `duration_ms` (req. for `BEEP`) | `action` ∈ {`BEEP`, `SILENCE`, `LOCATE`}. `duration_ms` 50–2000 | `BEEP` once. `LOCATE` = 3 short chirps. `SILENCE` stops any alarm/reminder |
-| C3 | `cmd/alarm` | `armed` (req.) | `true` / `false` | Enables or disables buzzer feedback for `SHOCK`/`TILT`/door reminders |
+| C3 | `cmd/alarm` | `armed` (req.) | `true` / `false` | Enables or disables buzzer feedback for `SHOCK`/`TILT`/`TEMP_HIGH`/`RH_HIGH` alarms and door reminders |
 
 ```json
 {"v": 1, "cmd_id": "c-0007", "device_id": "spark-[GROUP-ID]-01", "mode": "BLINK", "blink_ms": 250}

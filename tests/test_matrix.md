@@ -23,9 +23,9 @@ Handout categories: onboard peripherals, FreeRTOS behaviour, telemetry/persisten
 | P-07 | ICM: tap the board firmly | SHOCK event, peak_g > 0.5, alarm beep (armed) | | | log + video |
 | P-08 | ICM: tilt > 15° for 3 s, then back | TILT then TILT_CLEAR events | | | log |
 | P-09 | LEFT button 4× | indicator OFF → ON → BLINK → AUTO, click each, owner LOCAL | | | video + log |
-| P-10 | RIGHT during alarm | buzzer stops | | | video |
+| P-10 | Hold the board tilted (alarm repeats every 2 s), press RIGHT | beeping stops and stays off while still tilted | | | video |
 | P-11 | UP | alarm DISARMED/ARMED toggles (log) | | | log |
-| P-12 | DOWN long-press 3 s | `LOCAL override ended` → AUTO | | | log |
+| P-12 | DOWN long-press 3 s, then release | `LOCAL override ended (DOWN long-press)` → AUTO; release does **not** also re-capture the tilt rest vector | | | log |
 | P-13 | Pins documented (PRD §3.5) | each used pin confirmed by an observed effect | | | PRD §3.5 table |
 
 ## 3. FreeRTOS task behaviour

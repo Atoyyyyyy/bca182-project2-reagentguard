@@ -33,6 +33,9 @@
 #define TILT_HOLD_MS           2000
 #define LOCAL_HOLD_S           60      /* button press -> LOCAL owner for 60 s (PRD 7.6) */
 #define DOWN_LONG_MS           3000    /* DOWN long-press ends LOCAL override */
+#define BTN_RELEASE_MS         50      /* a new press needs the button up this long (rejects release bounce) */
+#define ALARM_REPEAT_MS        2000    /* tilt alarm repeats while tilted, until RIGHT / remote SILENCE */
+#define WARN_REPEAT_MS         10000   /* temperature/humidity warning repeats until silenced or cleared */
 
 /* ---- Timing (PRD 5.4) ---- */
 #define SENSOR_PERIOD_MS       1000    /* AP3216C every 1 s */
