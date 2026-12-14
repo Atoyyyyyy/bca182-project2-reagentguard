@@ -60,7 +60,7 @@ Handout categories: onboard peripherals, FreeRTOS behaviour, telemetry/persisten
 |---|---|---|---|---|---|
 | F-01 | `docker compose stop mosquitto` 60 s | board log "offline: retry…", LED red heartbeat, sensing continues, queue grows ≤ 60; Grafana Device = OFFLINE | | | log + screenshot |
 | F-02 | `docker compose start mosquitto` | reconnect without reflash; backlog flushed (seq continuous) | | | log + continuity |
-| F-03 | Stop bridge (Ctrl+C) 30 s, restart | LWT offline → online again | | | Grafana connectivity |
+| F-03 | Kill the bridge 60 s, restart | LWT offline → online again; board notices within ~35 s (keep-alive); **no telemetry lost** (unacknowledged records resent) | | | Grafana connectivity |
 | F-04 | `docker compose stop ingest` 60 s, start | no telemetry lost (persistent session) | | | continuity report |
 | F-05 | Buttons while offline | LED/buzzer still respond locally | | | video |
 

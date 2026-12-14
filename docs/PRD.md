@@ -529,6 +529,8 @@ The board subscribes to `bca182/[GROUP-ID]/cmd/+` and `bca182/[GROUP-ID]/time`.
 
 **Why QoS 1 for telemetry.** A broker only queues messages for an offline persistent subscriber (the ingestion service) when they are QoS ≥ 1, which gives the ingestion-down recovery test (T-REC-03). Duplicates are harmless because `seq` + `boot_id` + timestamp make writes idempotent.
 
+**Board-side resend (v0.3, after test F-03).** The board connects with a clean session, so the broker never resends the board's unacknowledged publishes. CommTask therefore keeps up to 8 telemetry records and events in RAM until their PUBACK arrives. When the link drops, it puts them back at the front of `qTelemetry` / `qOutbound` and publishes them again after reconnect. This matters when the bridge dies without telling the board (half-open link): the board only notices after the keep-alive timeout (~30 s), and before this change the 7 records sent in that window were lost.
+
 ### 7.2 Telemetry (`v` = 1)
 
 | Field | Type | Unit | Required | Notes |

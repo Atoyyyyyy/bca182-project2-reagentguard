@@ -47,6 +47,23 @@ static uint32_t s_event_seq;
 static uint32_t s_pub_ok, s_pub_fail, s_reconnects;
 static bool s_first_connect = true;
 static bool s_busy;   /* last publish failed only because the in-flight window is full */
+static uint16_t s_last_pid;   /* packet id of the last successful publish() */
+
+/* Telemetry and events are kept until their PUBACK. The session is clean, so the broker
+ * resends nothing: when the link drops, unacknowledged records go back to the front of their
+ * queues and are published again after reconnect. Found in test F-03 (2026-12-14): with the
+ * bridge killed, the board needs ~30 s (keep-alive) to notice, and the 7 records sent in that
+ * time were lost. A record whose PUBACK was lost can arrive twice; it carries the same device
+ * timestamp, so InfluxDB overwrites the same point. */
+#define INFLIGHT_MAX 8
+typedef struct {
+    uint16_t pid;                 /* 0 = free slot */
+    uint8_t  kind;                /* 1 = telemetry, 2 = event */
+    uint32_t order;               /* publish order, for requeueing oldest-first */
+    union { telemetry_rec_t tel; out_msg_t out; } u;
+} inflight_t;
+static inflight_t s_inflight[INFLIGHT_MAX];
+static uint32_t s_inflight_order;
 
 static const char LWT_JSON[] =
     "{\"v\":1,\"device_id\":\"" APP_DEVICE_ID "\",\"online\":false,\"reason\":\"lwt\"}";
@@ -98,9 +115,11 @@ static bool publish(const char *topic, const char *payload, bool retain)
     p.topicNameLength = (uint16_t)strlen(topic);
     p.pPayload = payload;
     p.payloadLength = strlen(payload);
-    MQTTStatus_t st = MQTT_Publish(&s_mqtt, &p, MQTT_GetPacketId(&s_mqtt));
+    uint16_t pid = MQTT_GetPacketId(&s_mqtt);
+    MQTTStatus_t st = MQTT_Publish(&s_mqtt, &p, pid);
     if (st == MQTTSuccess) {
         s_pub_ok++;
+        s_last_pid = pid;
         return true;
     }
     if (st == MQTTNoMemory) {
@@ -297,11 +316,53 @@ static void on_publish(const MQTTPublishInfo_t *p)
     }
 }
 
+/* ------------------------------------------------------------------ */
+static inflight_t *inflight_free_slot(void)
+{
+    for (int i = 0; i < INFLIGHT_MAX; i++) {
+        if (s_inflight[i].pid == 0u) return &s_inflight[i];
+    }
+    return NULL;   /* all slots wait for PUBACK */
+}
+
+static void inflight_keep(inflight_t *slot, uint8_t kind, const telemetry_rec_t *tel, const out_msg_t *out)
+{
+    slot->kind = kind;
+    slot->order = ++s_inflight_order;
+    if (tel != NULL) slot->u.tel = *tel;
+    if (out != NULL) slot->u.out = *out;
+    slot->pid = s_last_pid;
+}
+
+static void inflight_requeue(void)
+{
+    unsigned n = 0;
+    for (;;) {   /* newest first to the front, so the oldest ends up first */
+        inflight_t *pick = NULL;
+        for (int i = 0; i < INFLIGHT_MAX; i++) {
+            if (s_inflight[i].pid != 0u && (pick == NULL || s_inflight[i].order > pick->order)) {
+                pick = &s_inflight[i];
+            }
+        }
+        if (pick == NULL) break;
+        BaseType_t ok = (pick->kind == 1u) ? xQueueSendToFront(qTelemetry, &pick->u.tel, 0)
+                                          : xQueueSendToFront(qOutbound, &pick->u.out, 0);
+        if (ok != pdPASS && pick->kind == 1u) fault_set(FAULT_TEL_DROP);
+        pick->pid = 0u;
+        n++;
+    }
+    if (n > 0u) log_printf("requeued %u unacknowledged message(s) for resend", n);
+}
+
 static void mqtt_event_cb(MQTTContext_t *ctx, MQTTPacketInfo_t *pkt, MQTTDeserializedInfo_t *di)
 {
     (void)ctx;
     if ((pkt->type & 0xF0u) == MQTT_PACKET_TYPE_PUBLISH && di->pPublishInfo != NULL) {
         on_publish(di->pPublishInfo);
+    } else if (pkt->type == MQTT_PACKET_TYPE_PUBACK) {
+        for (int i = 0; i < INFLIGHT_MAX; i++) {
+            if (s_inflight[i].pid != 0u && s_inflight[i].pid == di->packetIdentifier) s_inflight[i].pid = 0u;
+        }
     } else if (pkt->type == MQTT_PACKET_TYPE_SUBACK) {
         log_printf("SUBACK id=%u", di->packetIdentifier);
     }
@@ -432,14 +493,22 @@ void CommTask(void *arg)
                 }
                 /* acks / events / status from ControlTask */
                 s_busy = false;
-                if (xQueuePeek(qOutbound, &s_out, 0) == pdTRUE) {
-                    if (publish_out(&s_out)) xQueueReceive(qOutbound, &s_out, 0);
-                    else if (!s_busy) break;
+                inflight_t *slot = NULL;
+                if (xQueuePeek(qOutbound, &s_out, 0) == pdTRUE &&
+                    (s_out.kind != OUT_EVENT || (slot = inflight_free_slot()) != NULL)) {
+                    if (publish_out(&s_out)) {
+                        if (s_out.kind == OUT_EVENT) inflight_keep(slot, 2u, NULL, &s_out);
+                        xQueueReceive(qOutbound, &s_out, 0);
+                    } else if (!s_busy) {
+                        break;
+                    }
                 }
                 /* telemetry, rate-limited so a backlog drains at <= 5 msg/s */
                 if (!s_busy && (now - last_tel) >= TELEMETRY_MIN_GAP_MS &&
+                    (slot = inflight_free_slot()) != NULL &&
                     xQueuePeek(qTelemetry, &s_rec, 0) == pdTRUE) {
                     if (publish_telemetry(&s_rec)) {
+                        inflight_keep(slot, 1u, &s_rec, NULL);
                         xQueueReceive(qTelemetry, &s_rec, 0);
                         last_tel = now;
                     } else if (!s_busy) {
@@ -454,6 +523,7 @@ void CommTask(void *arg)
         }
     drop:
         xEventGroupClearBits(egNet, NET_MQTT_UP | NET_LINK_UP);
+        inflight_requeue();
         link_close();
         s_reconnects++;
     backoff:
