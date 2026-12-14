@@ -78,7 +78,7 @@ RTC (no CR1220 cell fitted), USB-device port, RS485, CAN, audio, PMODs. Full inv
 
 | Task | Prio | Period / trigger | Stack (words) | Job |
 |---|---|---|---|---|
-| ControlTask | 5 | notification / queue, ≤ 10 ms | 512 | Owns all outputs, buttons, command validation (10 steps), priority rule, acks |
+| ControlTask | 5 | notification / queue, ≤ 10 ms | 512 | Owns all outputs, buttons, command validation (11 steps), priority rule, acks |
 | MotionTask | 4 | `vTaskDelayUntil` 20 ms | 512 | ICM-20608, vibration RMS / peak, SHOCK & TILT detection |
 | SensorTask | 3 | `vTaskDelayUntil` 1000 ms | 640 | AP3216C 1 s, AHT21 2 s, door/access/threshold events, 5 s telemetry record |
 | CommTask | 2 | MQTT loop | 1024 | coreMQTT session, publish/subscribe, reconnect with 1–30 s backoff |

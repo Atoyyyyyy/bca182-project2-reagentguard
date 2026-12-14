@@ -28,7 +28,7 @@ It uses them to detect storage-limit violations, cabinet door openings, hands at
 
 **What it publishes.** Five FreeRTOS tasks sample the sensors, drive the LED and buzzer, handle four buttons, and run an MQTT client (coreMQTT) on the board. Every 5 s the board publishes an aggregated telemetry record, plus events, status and command acknowledgments. A Python ingestion service validates the messages and writes them to InfluxDB. A Grafana dashboard shows current and historical conditions, connectivity, commanded vs actual state, and four alert rules.
 
-**What it accepts.** Three remote commands change onboard outputs: indicator mode, buzzer, and alarm arm/disarm. Each command is validated in ten steps and answered with an acknowledgment that reports the state read back from the hardware. A button press takes local priority for 60 s.
+**What it accepts.** Three remote commands change onboard outputs: indicator mode, buzzer, and alarm arm/disarm. Each command passes 11 validation checks and is answered with an acknowledgment that reports the state read back from the hardware. A button press takes local priority for 60 s.
 
 **Results** (all on the real board):
 
@@ -284,7 +284,7 @@ The AHT21 has its own software-I2C bus, and SensorTask is its only user, so it n
 | Queue full while offline | `xQueueSend` fails | Drop oldest, increment `dropped` (published) |
 | Broker, link or bridge failure | coreMQTT return codes, keep-alive (30 s), link-down frame | Backoff 1, 2, 4, 8, 16, 30 s. Sensing and local control continue |
 | Messages in flight when the link drops | PUBACK not received | Up to 8 telemetry records and events are kept until PUBACK, then put back at the queue front and resent (defect 5, §9.7) |
-| Invalid command | 10-step validation (§5.4) | Rejected with a reason in the ack. Outputs unchanged |
+| Invalid command | 11-step validation (§5.4) | Rejected with a reason in the ack. Outputs unchanged |
 | Hung task | A task stops checking in with HealthTask | Watchdog not fed → IWDG reset (~12 s). `reset_cause` reported in the next status |
 | Stack overflow, malloc failure, assert | FreeRTOS hooks, `configASSERT` | Logged on serial with file/line or task name. The assert hook found defect 1 (§9.7) |
 
