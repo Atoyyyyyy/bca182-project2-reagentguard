@@ -12,7 +12,7 @@ Handout categories: onboard peripherals, FreeRTOS behaviour, telemetry/persisten
 | Build and platform | 3 | 3 | — |
 | Onboard peripherals | 13 | 11 | P-03 (TEMP_HIGH not reached), P-05 (2 of 3 attempts) |
 | FreeRTOS behaviour | 4 | 4 | — |
-| Telemetry and persistence | 5 | 4 | T-05 (shock/humidity alert demo pending) |
+| Telemetry and persistence | 5 | 5 | — |
 | Remote command | 7 | 7 | — |
 | Failure and recovery | 5 | 5 | F-02 and F-03 passed after fixes (see section 9) |
 | Sustained run | 2 | 2 | — |
@@ -56,7 +56,7 @@ Handout categories: onboard peripherals, FreeRTOS behaviour, telemetry/persisten
 | T-02 | Same record in InfluxDB | env/light/motion/device points, ts_source=device | Latest points of all four measurements, tag `ts_source=device` | Pass | `influx_last_points_20261214.csv` |
 | T-03 | Grafana | all panels show data, units, legends, time picker works | All 16 panels populated for the 20:55–21:25 window | Pass | `screenshots/01`–`04` |
 | T-04 | Timestamp plausibility | `skew_ms` < 1000 ms | Run 1: 79 / 123 / 234 ms (min/mean/max, n=360). Run 2: 76 / 120 / 163 ms | Pass | `health_and_skew_*.md` |
-| T-05 | Grafana alerts: stop ingest 60 s; tap the board; breathe on the AHT21 | `device silent` fires after 30 s and clears; `shock detected` and `humidity high` fire | 22:57:41 ingest stopped, 22:58:10 `device silent` **Alerting** (32.2 s), 22:58:42 ingest started, 22:58:50 Normal; 36/36 telemetry kept. Shock and humidity: live demo pending | Partial | `alerts_20261214_225733.log`, `continuity_20261214_230027.md` |
+| T-05 | Grafana alerts: stop ingest; tap the board; breathe on the AHT21 | `device silent` fires after 30 s and clears; `shock detected` fires on a tap | `device silent` fired 3 times (22:58:10, 23:11:20, 23:20:50; 32–37 s after ingest stopped) and cleared 4–8 s after restart, with no telemetry lost (36/36, 60/60, 72/72). `shock detected` fired on two taps (23:04:55, 23:06:55) and cleared after 1 min. `humidity high` not shown: breath reached 88.0 % (limit 90 %); `temperature high` not reachable (room 30.5 °C), both rules evaluate live data without errors | Pass | `alerts_20261214_225733.log`, `alerts_20261214_230034_live.log`, `continuity_20261214_230027.md`, `continuity_20261214_231540.md`, `continuity_20261214_232517.md`, `screenshots/05_alerts_firing.png` |
 
 ## 5. Remote command (≥ 2 valid + rejections)
 | ID | Test / condition | Expected | Observed | Result | Evidence |

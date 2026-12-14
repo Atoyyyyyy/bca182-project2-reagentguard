@@ -1,0 +1,29 @@
+2026-12-14 23:00:34 T-05 alert test: 'shock detected' (tap) and 'humidity high' (breath on the AHT21)
+23:00:34  ReagentGuard - device silent       spark-reagentguard-01             start -> Normal           
+23:00:34  ReagentGuard - temperature high    spark-reagentguard-01             start -> Normal           
+23:00:34  ReagentGuard - humidity high       spark-reagentguard-01             start -> Normal           
+23:00:34  ReagentGuard - shock detected      -                                 start -> Normal (NoData)  
+23:04:55  ReagentGuard - shock detected      spark-reagentguard-01             start -> Alerting         1 shock event(s) on spark-reagentguard-01 in the last minute
+23:05:56  ReagentGuard - shock detected      spark-reagentguard-01          Alerting -> Normal (NoData)  
+23:06:55  ReagentGuard - shock detected      spark-reagentguard-01   Normal (NoData) -> Alerting         1 shock event(s) on spark-reagentguard-01 in the last minute
+23:07:56  ReagentGuard - shock detected      spark-reagentguard-01          Alerting -> Normal (NoData)  
+23:10:44  -- docker compose stop ingest (screenshot window for S-14)
+23:11:20  ReagentGuard - device silent       spark-reagentguard-01            Normal -> Alerting         No telemetry from spark-reagentguard-01 for 37.15 s
+23:12:48  ReagentGuard - temperature high    spark-reagentguard-01            Normal -> Normal (NoData)  
+23:12:54  ReagentGuard - humidity high       spark-reagentguard-01            Normal -> Normal (NoData)  
+23:13:15  -- docker compose start ingest
+23:13:18  ReagentGuard - temperature high    spark-reagentguard-01   Normal (NoData) -> Normal           
+23:13:20  ReagentGuard - device silent       spark-reagentguard-01          Alerting -> Normal           
+23:13:22  ReagentGuard - humidity high       spark-reagentguard-01   Normal (NoData) -> Normal           
+23:20:18  -- docker compose stop ingest (screenshot window 2 for S-14)
+23:20:19  ReagentGuard - device silent       spark-reagentguard-01             start -> Normal           
+23:20:19  ReagentGuard - temperature high    spark-reagentguard-01             start -> Normal           
+23:20:19  ReagentGuard - humidity high       spark-reagentguard-01             start -> Normal           
+23:20:19  ReagentGuard - shock detected      spark-reagentguard-01             start -> Normal (NoData)  
+23:20:51  ReagentGuard - device silent       spark-reagentguard-01            Normal -> Alerting         No telemetry from spark-reagentguard-01 for 32.14 s
+23:22:23  ReagentGuard - humidity high       spark-reagentguard-01            Normal -> Normal (NoData)  
+23:22:27  ReagentGuard - temperature high    spark-reagentguard-01            Normal -> Normal (NoData)  
+23:23:54  -- docker compose start ingest
+23:23:59  ReagentGuard - temperature high    spark-reagentguard-01   Normal (NoData) -> Normal           
+23:24:01  ReagentGuard - device silent       spark-reagentguard-01          Alerting -> Normal           
+23:24:03  ReagentGuard - humidity high       spark-reagentguard-01   Normal (NoData) -> Normal           

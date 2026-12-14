@@ -227,10 +227,10 @@ _id[0] += 1
 _panels.append({
     "id": _id[0], "type": "alertlist", "title": "Active alerts",
     "description": "Grafana-managed rules: device silent > 30 s, temperature > 32 °C, humidity > 90 %RH, shock in the last minute",
-    "gridPos": {"x": 0, "y": 42, "w": 24, "h": 6},
+    "gridPos": {"x": 0, "y": 42, "w": 24, "h": 9},
     "options": {"viewMode": "list", "groupMode": "default", "groupBy": [], "maxItems": 10,
                 "sortOrder": 3, "dashboardAlerts": False, "alertName": "ReagentGuard",
-                "alertInstanceLabelFilter": "", "showInstances": True,
+                "alertInstanceLabelFilter": "", "showInstances": False,
                 "stateFilter": {"firing": True, "pending": True, "noData": True, "normal": True, "error": True}},
 })
 
