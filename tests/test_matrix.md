@@ -13,7 +13,7 @@ Handout categories: onboard peripherals, FreeRTOS behaviour, telemetry/persisten
 | Onboard peripherals | 13 | 11 | P-03 (TEMP_HIGH not reached), P-05 (2 of 3 attempts) |
 | FreeRTOS behaviour | 4 | 4 | — |
 | Telemetry and persistence | 4 | 4 | — |
-| Remote command | 7 | 6 | C-03 (tap while disarmed not yet done) |
+| Remote command | 7 | 7 | — |
 | Failure and recovery | 5 | 5 | F-02 and F-03 passed after fixes (see section 9) |
 | Sustained run | 2 | 2 | — |
 
@@ -62,7 +62,7 @@ Handout categories: onboard peripherals, FreeRTOS behaviour, telemetry/persisten
 |---|---|---|---|---|---|
 | C-01 | `indicator BLINK --blink-ms 250` | blue LED blinks; ack accepted, actual BLINK, owner REMOTE | accepted, RTT 80 ms, actual `indicator=BLINK owner=REMOTE` | Pass | `commands_c01_c03_20261214.md` |
 | C-02 | `buzzer BEEP --duration-ms 500` | 0.5 s beep; ack accepted | accepted, RTT 78 ms, actual `buzzer=BEEP` | Pass | same file |
-| C-03 | `alarm false` then tap | no alarm beep on SHOCK; ack accepted | `alarm false` accepted (actual `armed=False`, 22:06:32). Tap not yet performed | Pending | same file |
+| C-03 | `alarm false` then tap | no alarm beep on SHOCK; ack accepted | `alarm false` accepted (actual `armed=False`, 22:06:32). Tap at 22:40:12: `SHOCK` 0.77 g logged, no alarm burst. `alarm true` re-armed at 22:40 (RTT 72 ms) | Pass | same file |
 | C-04 | `negative` suite | every case rejected with the expected reason | 10/10: MALFORMED_JSON, UNKNOWN_VALUE, OUT_OF_RANGE, WRONG_DEVICE, UNKNOWN_FIELD, MISSING_FIELD, BAD_TYPE, BAD_VERSION, UNKNOWN_COMMAND, DUPLICATE_ID | Pass | `negative_20261214_205547.csv` |
 | C-05 | Button press, then remote `indicator ON` within 60 s | rejected LOCAL_OVERRIDE; `indicator OFF` still accepted | 21:01:30: `ON` rejected `LOCAL_OVERRIDE`, `OFF` accepted | Pass | demo CSV |
 | C-06 | Retained command | rejected RETAINED | Live delivery arrives with RETAIN=0 (MQTT 3.1.1 §3.3.1.3) and is processed. The replay after reconnect (board reflashed at 21:26:15) was rejected `RETAINED` 0.15 s after connect, then cleared | Pass | `serial_20261214_204831.log` |
