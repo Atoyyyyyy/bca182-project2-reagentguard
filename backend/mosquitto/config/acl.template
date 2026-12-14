@@ -1,0 +1,19 @@
+# ACL template - start.sh substitutes @...@ from backend/.env (PRD 7.5).
+# Only the board may publish telemetry/event/status/ack; only the operator may
+# publish commands; the ingestion service reads everything and publishes time.
+
+user @DEVICE_USER@
+topic write bca182/@GROUP_ID@/telemetry
+topic write bca182/@GROUP_ID@/event
+topic write bca182/@GROUP_ID@/status
+topic write bca182/@GROUP_ID@/ack
+topic read bca182/@GROUP_ID@/cmd/#
+topic read bca182/@GROUP_ID@/time
+
+user @INGEST_USER@
+topic read bca182/@GROUP_ID@/#
+topic write bca182/@GROUP_ID@/time
+
+user @OPERATOR_USER@
+topic write bca182/@GROUP_ID@/cmd/#
+topic read bca182/@GROUP_ID@/#
