@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Group ID | `reagentguard` |
-| Members | `[NAME 1]`, `[NAME 2]`, `[NAME 3]` *(fill in)* |
+| Members | Renato G. Beroy, Sherie Grace L. Lupoz, Mary Grace V. Soronio |
 | Instructor | Asst. Prof. Paul Rodolf P. Castor, M.Sc. |
 | Board | RT-Spark (Spark-1) HW V1.1, STM32F407ZGT6 |
 | Firmware stack | STM32Cube HAL + FreeRTOS 10.3.1 + PlatformIO (`framework = stm32cube`). No Arduino |
