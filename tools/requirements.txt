@@ -1,0 +1,4 @@
+# Host-side tools: serial link bridge, command client, reports
+pyserial==3.5
+paho-mqtt==2.1.0
+influxdb-client==1.48.0
