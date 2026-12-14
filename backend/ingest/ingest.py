@@ -198,20 +198,48 @@ def map_event(d: dict, rx_ms: int):
             .field("seq", int(d.get("seq") or 0)).time(ts, WritePrecision.MS)]
 
 
+# Last connectivity point written per device: (online 0/1, time ms). The offline LWT has no
+# device time and is stamped on arrival. After a broker restart (test F-02, 2026-12-14) the
+# broker redelivered an old LWT (QoS 1) to this persistent session, and it landed 6 s after the
+# newer "online" status, so Grafana showed a false OFFLINE. Duplicates are dropped and
+# connectivity points are kept in delivery order.
+_conn_last: dict = {}
+
+
+def _connectivity_time(dev: str, online: int, ts: int, is_lwt: bool):
+    """Time for the connectivity point, or None to skip it as a duplicate."""
+    prev = _conn_last.get(dev)
+    if prev is not None:
+        prev_online, prev_ts = prev
+        if is_lwt and prev_online == 0:
+            return None                      # already offline: redelivered offline notice
+        if ts <= prev_ts:
+            if online == prev_online:
+                return None                  # retained copy / redelivery of an older status
+            ts = prev_ts + 1                 # state change delivered later: keep the order
+    _conn_last[dev] = (online, ts)
+    return ts
+
+
 def map_status(d: dict, rx_ms: int):
     ts, _ = choose_ts(d, rx_ms)
-    if d.get("reason") == "lwt":
+    is_lwt = d.get("reason") == "lwt"
+    if is_lwt:
         ts = rx_ms
-    c = (Point("connectivity").tag("device_id", d["device_id"]).tag("group_id", GROUP)
-         .field("online", 1 if d.get("online") else 0).field("reason", str(d.get("reason", "")))
-         .time(ts, WritePrecision.MS))
-    for k in ("reset_cause",):
-        if isinstance(d.get(k), str):
-            c = c.field(k, d[k])
-    for k in ("fault_bits", "uptime_s", "heap_min", "reconnects"):
-        if is_int(d.get(k)):
-            c = c.field(k, int(d[k]))
-    out = [c]
+    online = 1 if d.get("online") else 0
+    out = []
+    conn_ts = _connectivity_time(d["device_id"], online, ts, is_lwt)
+    if conn_ts is not None:
+        c = (Point("connectivity").tag("device_id", d["device_id"]).tag("group_id", GROUP)
+             .field("online", online).field("reason", str(d.get("reason", "")))
+             .time(conn_ts, WritePrecision.MS))
+        for k in ("reset_cause",):
+            if isinstance(d.get(k), str):
+                c = c.field(k, d[k])
+        for k in ("fault_bits", "uptime_s", "heap_min", "reconnects"):
+            if is_int(d.get(k)):
+                c = c.field(k, int(d[k]))
+        out.append(c)
     req, act = d.get("requested"), d.get("actual")
     if isinstance(req, dict) and isinstance(act, dict):
         out.append(Point("control_state").tag("device_id", d["device_id"]).tag("group_id", GROUP)
