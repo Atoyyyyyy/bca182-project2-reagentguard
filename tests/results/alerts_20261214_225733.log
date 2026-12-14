@@ -1,0 +1,9 @@
+2026-12-14 22:57:33 T-05 alert test: 'device silent' via ingest stopped 60 s (F-04 procedure)
+22:57:33  ReagentGuard - device silent       spark-reagentguard-01             start -> Normal           No telemetry from spark-reagentguard-01 for 2.156 s
+22:57:33  ReagentGuard - temperature high    spark-reagentguard-01             start -> Normal           Cabinet temperature 30.39 °C on spark-reagentguard-01 (limit 32 °C)
+22:57:33  ReagentGuard - humidity high       spark-reagentguard-01             start -> Normal           Cabinet humidity 77.4 %RH on spark-reagentguard-01 (limit 90 %RH)
+22:57:33  ReagentGuard - shock detected      -                                 start -> Normal (NoData)  {{ humanize $values.B.Value }} shock event(s) on {{ $labels.device_id }} in the last minute
+22:57:41  -- docker compose stop ingest
+22:58:10  ReagentGuard - device silent       spark-reagentguard-01            Normal -> Alerting         No telemetry from spark-reagentguard-01 for 32.16 s
+22:58:42  -- docker compose start ingest
+22:58:50  ReagentGuard - device silent       spark-reagentguard-01          Alerting -> Normal           No telemetry from spark-reagentguard-01 for 2.162 s

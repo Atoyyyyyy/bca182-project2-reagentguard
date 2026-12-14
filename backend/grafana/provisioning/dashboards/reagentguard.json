@@ -1488,6 +1488,36 @@
         "justifyMode": "center",
         "textMode": "value_and_name"
       }
+    },
+    {
+      "id": 17,
+      "type": "alertlist",
+      "title": "Active alerts",
+      "description": "Grafana-managed rules: device silent > 30 s, temperature > 32 \u00b0C, humidity > 90 %RH, shock in the last minute",
+      "gridPos": {
+        "x": 0,
+        "y": 42,
+        "w": 24,
+        "h": 6
+      },
+      "options": {
+        "viewMode": "list",
+        "groupMode": "default",
+        "groupBy": [],
+        "maxItems": 10,
+        "sortOrder": 3,
+        "dashboardAlerts": false,
+        "alertName": "ReagentGuard",
+        "alertInstanceLabelFilter": "",
+        "showInstances": true,
+        "stateFilter": {
+          "firing": true,
+          "pending": true,
+          "noData": true,
+          "normal": true,
+          "error": true
+        }
+      }
     }
   ]
 }

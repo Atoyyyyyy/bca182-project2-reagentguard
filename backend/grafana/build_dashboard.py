@@ -222,6 +222,18 @@ panel("stat", "Device health", 12, 35, 12, 7,
            override("reset_cause", {"displayName": "Last reset cause", "color": {"mode": "fixed", "fixedColor": "blue"}})]},
       {**STAT_OPTS, "textMode": "value_and_name", "colorMode": "background"})
 
+# ---------------- alerts (rules in provisioning/alerting/reagentguard_alerts.yml) ----------------
+_id[0] += 1
+_panels.append({
+    "id": _id[0], "type": "alertlist", "title": "Active alerts",
+    "description": "Grafana-managed rules: device silent > 30 s, temperature > 32 °C, humidity > 90 %RH, shock in the last minute",
+    "gridPos": {"x": 0, "y": 42, "w": 24, "h": 6},
+    "options": {"viewMode": "list", "groupMode": "default", "groupBy": [], "maxItems": 10,
+                "sortOrder": 3, "dashboardAlerts": False, "alertName": "ReagentGuard",
+                "alertInstanceLabelFilter": "", "showInstances": True,
+                "stateFilter": {"firing": True, "pending": True, "noData": True, "normal": True, "error": True}},
+})
+
 dashboard = {
     "uid": "reagentguard",
     "title": "ReagentGuard",

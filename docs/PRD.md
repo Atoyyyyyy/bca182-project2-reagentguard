@@ -812,15 +812,23 @@ flowchart TD
 | 8 | Commanded vs actual | State timeline (2 rows) + table of the last 10 acks | `indicator_req` vs `indicator_act`, owner | Commanded vs actual |
 | 9 | Telemetry continuity | Time series | messages/min vs the expected 12/min, `seq` gaps | Supports the sustained-run evidence |
 | 10 | Device health | Stat row | uptime, `dropped`, sensor ok flags, `reset_cause` | Task/sensor health |
+| 11 | Active alerts | Alert list | state of the four rules below | Threshold/event alert (`H-TS p.5`) |
 
 **Alerts (Grafana-managed rules) and threshold indicators**
 
+Implemented in `backend/grafana/provisioning/alerting/reagentguard_alerts.yml` (as built, v0.3). Rules are evaluated
+every 10 s, one alert instance per `device_id`.
+
 | Alert | Condition | Visible as |
 |---|---|---|
-| `TempHigh` | mean(`temperature_c`, 1 min) > `TEMP_HIGH_C` for 1 min | Threshold line on panel 1 + alert list + rule state |
-| `HumidityHigh` | mean(`humidity_pct`, 5 min) > `RH_HIGH_PCT` | Threshold line on panel 1 |
-| `DeviceSilent` | no telemetry for > 30 s | Panel 7 turns red + alert firing |
-| `ShockDetected` | count(`event` where type=`SHOCK`) > 0 in the last 1 min | Annotation + alert |
+| `device silent` (critical) | newest `device.seq` point older than 30 s (6 missed records); also fires if there is no data for 1 h | Alert list + annotation on the Connectivity panel |
+| `temperature high` | latest `temperature_c` > `TEMP_HIGH_C` (32 °C) for 10 s | Threshold line + annotation on the temperature/humidity panel + alert list |
+| `humidity high` | latest `humidity_pct` > `RH_HIGH_PCT` (90 %RH) for 10 s | Same as above |
+| `shock detected` | at least one `event` with type `SHOCK` in the last 1 min | Annotation on the motion panel + alert list |
+
+No contact point is provisioned (no SMTP or webhook in the lab), so alerts are shown in Grafana only.
+The 10 s `for` period (instead of the 1–5 min mean first planned) keeps the alerts demonstrable with a breath or a warm mug;
+the firmware already applies hysteresis to the same thresholds.
 
 Every panel has a readable title, units, legend, and time axis. The dashboard time picker is enabled (`H-TS p.5`). The dashboard JSON and datasource are **provisioned from the repo**, with no secrets.
 

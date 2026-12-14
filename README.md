@@ -140,6 +140,11 @@ docker compose ps          # 4 services "running"
 docker compose logs -f ingest
 ```
 * Grafana: <http://localhost:3000>. Log in with `GRAFANA_ADMIN_USER` / `GRAFANA_ADMIN_PASS` from `.env`, then open dashboard **BCA182 → ReagentGuard**.
+* Alerts: four Grafana-managed rules are provisioned from
+  `backend/grafana/provisioning/alerting/reagentguard_alerts.yml` (device silent > 30 s, temperature > 32 °C,
+  humidity > 90 %RH, shock in the last minute). They show on **Alerting → Alert rules** and in the
+  dashboard's **Active alerts** panel. No contact point is configured, so nothing is emailed.
+  `python tools/alert_watch.py --minutes 3` prints every state change.
 * InfluxDB UI: <http://localhost:8086> (`INFLUX_ADMIN_USER` / `INFLUX_ADMIN_PASS`), bucket `bca182`.
 * Ingest restarts automatically. MQTT reconnects with 1–60 s backoff. If InfluxDB is
   down, up to 10 000 points are buffered in memory and retried with 1–60 s backoff. Invalid
@@ -201,7 +206,7 @@ firmware/   platformio.ini, include/ (FreeRTOSConfig.h, app_config.h, board.h, s
             src/ (tasks, drivers, link), lib/ (FreeRTOS, coreMQTT, coreJSON), scripts/
 backend/    docker-compose.yml, .env.example, mosquitto/, ingest/, grafana/
 bridge/     serial_link.py (USART1 <-> broker TCP)
-tools/      make_secrets.py, cmd_client.py, continuity_report.py
+tools/      make_secrets.py, cmd_client.py, continuity_report.py, demo_watch.py, alert_watch.py
 tests/      test_matrix.md, results/
 docs/       PRD.md, RT-Spark schematic
 ```

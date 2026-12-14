@@ -1,0 +1,175 @@
+# Grafana-managed alert rules (PRD 8.5), provisioned at Grafana start-up.
+# Thresholds mirror firmware/include/app_config.h (TEMP_HIGH_C, RH_HIGH_PCT).
+# Every rule is labelled per device (device_id) and linked to a dashboard panel,
+# so firing periods are also marked on the ReagentGuard dashboard.
+# No contact point is configured: alerts show in Grafana (Alerting page and the
+# dashboard's "Active alerts" panel). Add an email/webhook contact point to notify.
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: reagentguard
+    folder: BCA182
+    interval: 10s
+    rules:
+      # ---- No telemetry for more than 30 s (6 missed 5-s records) ----
+      - uid: rg-device-silent
+        title: ReagentGuard - device silent
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 3600, to: 0 }
+            datasourceUid: influxdb
+            model:
+              refId: A
+              intervalMs: 1000
+              maxDataPoints: 43200
+              query: |-
+                from(bucket: "bca182")
+                  |> range(start: -1h)
+                  |> filter(fn: (r) => r._measurement == "device" and r._field == "seq")
+                  |> group(columns: ["device_id"])
+                  |> last()
+                  |> map(fn: (r) => ({_time: r._time, device_id: r.device_id,
+                       _value: float(v: int(v: now()) - int(v: r._time)) / 1000000000.0}))
+          - refId: B
+            datasourceUid: __expr__
+            model: { refId: B, type: reduce, expression: A, reducer: last }
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: { type: gt, params: [30] }
+        noDataState: Alerting      # no telemetry at all in the last hour is also "silent"
+        execErrState: Error
+        for: 0s                    # the query already measures the silent time
+        annotations:
+          summary: "No telemetry from {{ $labels.device_id }} for {{ humanize $values.B.Value }} s"
+          description: "Expected one record every 5 s. Check the board, the serial link bridge and the broker."
+        dashboardUid: reagentguard
+        panelId: 14
+        labels: { severity: critical, scenario: reagentguard }
+        isPaused: false
+
+      # ---- Cabinet temperature above TEMP_HIGH_C ----
+      - uid: rg-temperature-high
+        title: ReagentGuard - temperature high
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 120, to: 0 }
+            datasourceUid: influxdb
+            model:
+              refId: A
+              intervalMs: 1000
+              maxDataPoints: 43200
+              query: |-
+                from(bucket: "bca182")
+                  |> range(start: -2m)
+                  |> filter(fn: (r) => r._measurement == "env" and r._field == "temperature_c")
+                  |> group(columns: ["device_id"])
+                  |> last()
+                  |> map(fn: (r) => ({_time: r._time, device_id: r.device_id, _value: float(v: r._value)}))
+          - refId: B
+            datasourceUid: __expr__
+            model: { refId: B, type: reduce, expression: A, reducer: last }
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: { type: gt, params: [32] }
+        noDataState: OK            # missing data is covered by "device silent"
+        execErrState: Error
+        for: 10s
+        annotations:
+          summary: "Cabinet temperature {{ humanize $values.B.Value }} °C on {{ $labels.device_id }} (limit 32 °C)"
+        dashboardUid: reagentguard
+        panelId: 7
+        labels: { severity: warning, scenario: reagentguard }
+        isPaused: false
+
+      # ---- Cabinet humidity above RH_HIGH_PCT ----
+      - uid: rg-humidity-high
+        title: ReagentGuard - humidity high
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 120, to: 0 }
+            datasourceUid: influxdb
+            model:
+              refId: A
+              intervalMs: 1000
+              maxDataPoints: 43200
+              query: |-
+                from(bucket: "bca182")
+                  |> range(start: -2m)
+                  |> filter(fn: (r) => r._measurement == "env" and r._field == "humidity_pct")
+                  |> group(columns: ["device_id"])
+                  |> last()
+                  |> map(fn: (r) => ({_time: r._time, device_id: r.device_id, _value: float(v: r._value)}))
+          - refId: B
+            datasourceUid: __expr__
+            model: { refId: B, type: reduce, expression: A, reducer: last }
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: { type: gt, params: [90] }
+        noDataState: OK
+        execErrState: Error
+        for: 10s
+        annotations:
+          summary: "Cabinet humidity {{ humanize $values.B.Value }} %RH on {{ $labels.device_id }} (limit 90 %RH)"
+        dashboardUid: reagentguard
+        panelId: 7
+        labels: { severity: warning, scenario: reagentguard }
+        isPaused: false
+
+      # ---- SHOCK event (cabinet knocked or dropped) in the last minute ----
+      - uid: rg-shock-detected
+        title: ReagentGuard - shock detected
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 60, to: 0 }
+            datasourceUid: influxdb
+            model:
+              refId: A
+              intervalMs: 1000
+              maxDataPoints: 43200
+              query: |-
+                from(bucket: "bca182")
+                  |> range(start: -1m)
+                  |> filter(fn: (r) => r._measurement == "event" and r.type == "SHOCK" and r._field == "value")
+                  |> group(columns: ["device_id"])
+                  |> count()
+                  |> map(fn: (r) => ({_time: now(), device_id: r.device_id, _value: float(v: r._value)}))
+          - refId: B
+            datasourceUid: __expr__
+            model: { refId: B, type: reduce, expression: A, reducer: last }
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: { type: gt, params: [0] }
+        noDataState: OK            # no shock in the last minute
+        execErrState: Error
+        for: 0s
+        annotations:
+          summary: "{{ humanize $values.B.Value }} shock event(s) on {{ $labels.device_id }} in the last minute"
+          description: "The board reported a SHOCK event (vibration above SHOCK_G). Check the cabinet."
+        dashboardUid: reagentguard
+        panelId: 10
+        labels: { severity: warning, scenario: reagentguard }
+        isPaused: false
