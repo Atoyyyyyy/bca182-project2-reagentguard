@@ -1,0 +1,16 @@
+2026-12-14 21:48:34 F-04 begin: docker compose stop ingest (60 s); board keeps publishing to Mosquitto
+2026-12-14 21:48:35 ingest stopped
+2026-12-14 21:49:36 F-04 end: ingest started (persistent session should deliver the queued messages)
+2026-12-14 21:50:06 F-01 begin: docker compose stop mosquitto (60 s); board should go offline and buffer telemetry
+2026-12-14 21:50:07 mosquitto stopped
+2026-12-14 21:51:08 F-02 begin: mosquitto started; board should reconnect and flush its backlog
+2026-12-14 21:52:23 F-01/F-02 end
+rg-ingest  | 2026-12-14 13:47:46,776 INFO health {'rx_total': 1019, 'rx_invalid': 0, 'write_ok': 3522, 'write_fail': 0, 'buffer_dropped': 0} buffered=0
+rg-ingest  | 2026-12-14 13:48:35,074 WARNING MQTT disconnected (Normal disconnection); paho reconnects with 1-60 s backoff
+rg-ingest  | 2026-12-14 13:49:37,624 INFO MQTT connected to mosquitto:1883, subscribing bca182/reagentguard/#
+rg-ingest  | 2026-12-14 13:50:07,195 WARNING MQTT disconnected (Unspecified error); paho reconnects with 1-60 s backoff
+rg-ingest  | 2026-12-14 13:50:37,610 INFO health {'rx_total': 24, 'rx_invalid': 0, 'write_ok': 85, 'write_fail': 0, 'buffer_dropped': 0} buffered=0
+rg-ingest  | 2026-12-14 13:51:30,115 INFO MQTT connected to mosquitto:1883, subscribing bca182/reagentguard/#
+rg-ingest  | 2026-12-14 13:51:30,117 INFO device spark-reagentguard-01 online (reconnect): sending time now
+rg-ingest  | 2026-12-14 13:51:30,119 INFO device spark-reagentguard-01 online (reconnect): sending time now
+rg-ingest  | 2026-12-14 13:51:37,611 INFO health {'rx_total': 45, 'rx_invalid': 0, 'write_ok': 163, 'write_fail': 0, 'buffer_dropped': 0} buffered=0

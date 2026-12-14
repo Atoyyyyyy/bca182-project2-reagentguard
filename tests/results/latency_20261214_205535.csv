@@ -1,0 +1,11 @@
+trial,cmd_id,command,body,result,rtt_ms,apply_ms,actual_indicator,actual_buzzer
+1,c-4b32c377,indicator,"{""mode"": ""ON""}",accepted,78.4,0,ON,OFF
+2,c-5f240c88,indicator,"{""mode"": ""OFF""}",accepted,73.9,0,OFF,OFF
+3,c-d6eb3e8b,indicator,"{""mode"": ""BLINK"", ""blink_ms"": 250}",accepted,81.0,0,BLINK,OFF
+4,c-b6c106f4,buzzer,"{""action"": ""BEEP"", ""duration_ms"": 100}",accepted,80.9,0,BLINK,BEEP
+5,c-fe257d35,indicator,"{""mode"": ""ON""}",accepted,73.3,0,ON,OFF
+6,c-4e28f884,indicator,"{""mode"": ""OFF""}",accepted,73.8,0,OFF,OFF
+7,c-7dae44eb,indicator,"{""mode"": ""BLINK"", ""blink_ms"": 250}",accepted,81.0,1,BLINK,OFF
+8,c-b8886266,buzzer,"{""action"": ""BEEP"", ""duration_ms"": 100}",accepted,81.0,1,BLINK,BEEP
+9,c-ccf688f7,indicator,"{""mode"": ""ON""}",accepted,73.4,0,ON,OFF
+10,c-73409b11,indicator,"{""mode"": ""OFF""}",accepted,74.8,0,OFF,OFF

@@ -1,0 +1,67 @@
+2026-12-14 22:00:05.037 BRIDGE | serial COM3 @115200 open; broker 127.0.0.1:1883
+2026-12-14 22:00:06.204 BOARD |  2030.365 Sensor   rec #406 T=30.33 C RH=78.1 % lux=0.3 ps=1 door=0 shocks=0 q=7
+2026-12-14 22:00:10.559 BOARD |  2034.723 Control  button LEFT: indicator -> OFF (LOCAL)
+2026-12-14 22:00:11.122 BOARD |  2035.284 Sensor   rec #407 T=30.33 C RH=78.1 % lux=0.6 ps=4 door=0 shocks=0 q=8
+2026-12-14 22:00:11.766 BOARD |  2035.930 Control  button LEFT: indicator -> ON (LOCAL)
+2026-12-14 22:00:12.642 BOARD |  2036.806 Control  button LEFT: indicator -> BLINK (LOCAL)
+2026-12-14 22:00:13.337 BOARD |  2037.501 Control  button LEFT: indicator -> AUTO (LOCAL)
+2026-12-14 22:00:15.674 BRIDGE | TCP connected to broker 127.0.0.1:1883 -> ~U
+2026-12-14 22:00:15.725 BOARD |  2039.874 Comm     MQTT connected as spark-reagentguard-01, subscribed bca182/reagentguard/cmd/+ and bca182/reagentguard/time
+2026-12-14 22:00:16.115 BOARD |  2039.928 Comm     SUBACK id=1
+2026-12-14 22:00:16.243 BOARD |  2040.013 Health   health: heap free 33232 min 33232 | stack free (words) Ctl 258 Mot 282 Sen 322 Com 764 Hlt 322 | q tel 7 out 3 | uart ovr 0 | faults 0x00
+2026-12-14 22:00:16.435 BOARD |  2040.365 Sensor   rec #408 T=30.34 C RH=78.1 % lux=0.3 ps=4 door=0 shocks=0 q=6
+2026-12-14 22:00:21.121 BOARD |  2045.284 Sensor   rec #409 T=30.32 C RH=78.1 % lux=0.1 ps=3 door=0 shocks=0 q=1
+2026-12-14 22:00:26.202 BOARD |  2050.365 Sensor   rec #410 T=30.35 C RH=78.0 % lux=0.8 ps=4 door=0 shocks=0 q=1
+2026-12-14 22:00:31.120 BOARD |  2055.284 Sensor   rec #411 T=30.35 C RH=78.0 % lux=0.6 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:00:36.201 BOARD |  2060.365 Sensor   rec #412 T=30.34 C RH=77.9 % lux=0.9 ps=1 door=0 shocks=0 q=1
+2026-12-14 22:00:41.118 BOARD |  2065.284 Sensor   rec #413 T=30.33 C RH=77.9 % lux=0.4 ps=3 door=0 shocks=0 q=1
+2026-12-14 22:00:45.854 BOARD |  2070.013 Health   health: heap free 33232 min 33232 | stack free (words) Ctl 258 Mot 282 Sen 322 Com 764 Hlt 322 | q tel 0 out 0 | uart ovr 0 | faults 0x00
+2026-12-14 22:00:46.200 BOARD |  2070.365 Sensor   rec #414 T=30.34 C RH=78.0 % lux=0.5 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:00:51.118 BOARD |  2075.284 Sensor   rec #415 T=30.34 C RH=78.0 % lux=0.4 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:00:56.198 BOARD |  2080.365 Sensor   rec #416 T=30.35 C RH=78.2 % lux=0.5 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:01:01.116 BOARD |  2085.284 Sensor   rec #417 T=30.35 C RH=78.2 % lux=0.2 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:01:06.197 BOARD |  2090.365 Sensor   rec #418 T=30.37 C RH=78.2 % lux=0.7 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:01:11.115 BOARD |  2095.284 Sensor   rec #419 T=30.37 C RH=78.2 % lux=0.5 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:01:13.331 BOARD |  2097.501 Control  LOCAL override ended (60 s without button activity) -> AUTO
+2026-12-14 22:01:15.850 BOARD |  2100.013 Health   health: heap free 33232 min 33232 | stack free (words) Ctl 258 Mot 282 Sen 322 Com 764 Hlt 322 | q tel 0 out 0 | uart ovr 0 | faults 0x00
+2026-12-14 22:01:16.196 BOARD |  2100.365 Sensor   rec #420 T=30.37 C RH=78.1 % lux=0.6 ps=10 door=0 shocks=0 q=1
+2026-12-14 22:01:21.114 BOARD |  2105.284 Sensor   rec #421 T=30.37 C RH=78.1 % lux=0.4 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:01:26.195 BOARD |  2110.365 Sensor   rec #422 T=30.37 C RH=78.1 % lux=0.8 ps=4 door=0 shocks=0 q=1
+2026-12-14 22:01:31.113 BOARD |  2115.284 Sensor   rec #423 T=30.38 C RH=78.0 % lux=0.4 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:01:36.193 BOARD |  2120.365 Sensor   rec #424 T=30.37 C RH=77.9 % lux=0.6 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:01:41.111 BOARD |  2125.284 Sensor   rec #425 T=30.37 C RH=77.9 % lux=0.5 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:01:45.847 BOARD |  2130.013 Health   health: heap free 33232 min 33232 | stack free (words) Ctl 258 Mot 282 Sen 322 Com 764 Hlt 322 | q tel 0 out 0 | uart ovr 0 | faults 0x00
+2026-12-14 22:01:46.193 BOARD |  2130.365 Sensor   rec #426 T=30.37 C RH=77.9 % lux=0.1 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:01:51.111 BOARD |  2135.284 Sensor   rec #427 T=30.38 C RH=77.8 % lux=0.2 ps=5 door=0 shocks=0 q=1
+2026-12-14 22:01:56.191 BOARD |  2140.365 Sensor   rec #428 T=30.38 C RH=77.8 % lux=0.5 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:02:01.109 BOARD |  2145.284 Sensor   rec #429 T=30.38 C RH=77.7 % lux=0.5 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:02:06.190 BOARD |  2150.365 Sensor   rec #430 T=30.39 C RH=77.7 % lux=0.6 ps=1 door=0 shocks=0 q=1
+2026-12-14 22:02:11.108 BOARD |  2155.284 Sensor   rec #431 T=30.37 C RH=77.6 % lux=0.5 ps=5 door=0 shocks=0 q=1
+2026-12-14 22:02:15.843 BOARD |  2160.013 Health   health: heap free 33232 min 33232 | stack free (words) Ctl 258 Mot 282 Sen 322 Com 764 Hlt 322 | q tel 0 out 0 | uart ovr 0 | faults 0x00
+2026-12-14 22:02:16.189 BOARD |  2160.365 Sensor   rec #432 T=30.38 C RH=77.6 % lux=0.7 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:02:21.107 BOARD |  2165.284 Sensor   rec #433 T=30.37 C RH=77.6 % lux=0.7 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:02:26.188 BOARD |  2170.365 Sensor   rec #434 T=30.38 C RH=77.5 % lux=0.4 ps=4 door=0 shocks=0 q=1
+2026-12-14 22:02:31.106 BOARD |  2175.284 Sensor   rec #435 T=30.38 C RH=77.5 % lux=0.3 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:02:36.187 BOARD |  2180.365 Sensor   rec #436 T=30.38 C RH=77.6 % lux=0.6 ps=8 door=0 shocks=0 q=1
+2026-12-14 22:02:42.720 BOARD |     0.002 main     === ReagentGuard fw 0.3.0  device spark-reagentguard-01 ===
+2026-12-14 22:02:42.727 BOARD |     0.002 main     SYSCLK 168000000 Hz (HSE 8 MHz + PLL), reset cause SW
+2026-12-14 22:02:42.730 BOARD |     0.002 main     boot_id 2800600158
+2026-12-14 22:02:42.735 BOARD |     0.002 main     free heap after init: 35256 B
+2026-12-14 22:02:42.742 BOARD |     0.000 Control  ControlTask ready: indicator AUTO, alarm ARMED, buzzer OFF
+2026-12-14 22:02:42.752 BOARD |     0.012 Sensor   I2C2 scan: 0x10 0x1E 0x68
+2026-12-14 22:02:42.777 BRIDGE | TCP connected to broker 127.0.0.1:1883 -> ~U
+2026-12-14 22:02:42.778 BOARD |     0.013 Health   HealthTask: watchdog ON (~12 s)
+2026-12-14 22:02:42.827 BOARD |     0.070 Comm     MQTT connected as spark-reagentguard-01, subscribed bca182/reagentguard/cmd/+ and bca182/reagentguard/time
+2026-12-14 22:02:42.953 BOARD |     0.112 Motion   ICM-20608 init OK (WHO_AM_I=0xAF, expect 0xAF)
+2026-12-14 22:02:42.955 BOARD |     0.118 Comm     SUBACK id=1
+2026-12-14 22:02:42.961 BOARD |     0.162 Comm     time synced from bca182/reagentguard/time
+2026-12-14 22:02:43.023 BOARD |     0.283 Sensor   AHT21 status 0x18 (calibrated=1)
+2026-12-14 22:02:43.028 BOARD |     0.283 Sensor   AP3216C init OK, AHT21 init OK
+2026-12-14 22:02:43.854 BOARD |     1.113 Motion   tilt rest vector (g): -0.044 0.053 1.059
+2026-12-14 22:02:48.027 BOARD |     5.284 Sensor   rec #1 T=30.37 C RH=77.6 % lux=0.3 ps=7 door=0 shocks=0 q=1
+2026-12-14 22:02:53.107 BOARD |    10.365 Sensor   rec #2 T=30.37 C RH=77.6 % lux=0.4 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:02:58.025 BOARD |    15.284 Sensor   rec #3 T=30.37 C RH=77.8 % lux=0.4 ps=0 door=0 shocks=0 q=1
+2026-12-14 22:03:03.106 BOARD |    20.365 Sensor   rec #4 T=30.39 C RH=77.8 % lux=0.4 ps=8 door=0 shocks=0 q=1
+2026-12-14 22:03:08.024 BOARD |    25.284 Sensor   rec #5 T=30.38 C RH=77.8 % lux=0.5 ps=10 door=0 shocks=0 q=1
+2026-12-14 22:03:12.760 BOARD |    30.013 Health   health: heap free 33232 min 33232 | stack free (words) Ctl 268 Mot 282 Sen 322 Com 784 Hlt 322 | q tel 0 out 0 | uart ovr 0 | faults 0x00
+2026-12-14 22:03:13.105 BOARD |    30.365 Sensor   rec #6 T=30.39 C RH=77.8 % lux=0.3 ps=0 door=0 shocks=0 q=1

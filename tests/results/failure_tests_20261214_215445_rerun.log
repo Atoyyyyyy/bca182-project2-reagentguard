@@ -1,0 +1,5 @@
+2026-12-14 21:54:45 re-run with fixed ingest (commit ff4c279); broker stops in 30 s
+2026-12-14 21:55:16 F-01 begin: docker compose stop mosquitto (60 s); user presses LEFT x4 while offline (F-05)
+2026-12-14 21:55:16 mosquitto stopped
+2026-12-14 21:56:17 F-02 begin: mosquitto started
+2026-12-14 21:57:17 F-01/F-02 end

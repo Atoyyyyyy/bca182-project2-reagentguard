@@ -1,0 +1,30 @@
+2026-12-14 21:59:03 F-03 begin: bridge (serial_link.py) stopped; board log captured directly from COM3 for 60 s, no broker link
+2026-12-14 21:59:06.307 BOARD |  1970.365 Sensor   rec #394 T=30.37 C RH=78.0 % lux=0.4 ps=0 door=0 shocks=0 q=1
+2026-12-14 21:59:11.366 BOARD |  1975.284 Sensor   rec #395 T=30.38 C RH=78.0 % lux=0.5 ps=0 door=0 shocks=0 q=1
+2026-12-14 21:59:15.933 BOARD |  1980.013 Health   health: heap free 33232 min 33232 | stack free (words) Ctl 258 Mot 282 Sen 322 Com 764 Hlt 322 | q tel 0 out 0 | uart ovr 0 | faults 0x00
+2026-12-14 21:59:16.441 BOARD |  1980.365 Sensor   rec #396 T=30.38 C RH=78.0 % lux=0.4 ps=0 door=0 shocks=0 q=1
+2026-12-14 21:59:21.514 BOARD |  1985.284 Sensor   rec #397 T=30.37 C RH=77.9 % lux=0.4 ps=5 door=0 shocks=0 q=1
+2026-12-14 21:59:26.566 BOARD |  1990.365 Sensor   rec #398 T=30.37 C RH=77.9 % lux=0.4 ps=0 door=0 shocks=0 q=1
+2026-12-14 21:59:31.145 BOARD |  1995.284 Sensor   rec #399 T=30.37 C RH=77.9 % lux=0.4 ps=0 door=0 shocks=0 q=1
+2026-12-14 21:59:31.658 BOARD |  1995.448 Comm     MQTT loop error: MQTTKeepAliveTimeout
+2026-12-14 21:59:31.658 BOARD |  1995.448 Comm     offline: retry in 1 s (published ok=484 fail=0, telemetry queued=0)
+2026-12-14 21:59:35.760 BOARD |  1999.723 Comm     link: no answer from bridge/broker (is serial_link.py running?)
+2026-12-14 21:59:35.760 BOARD |  1999.723 Comm     offline: retry in 2 s (published ok=484 fail=0, telemetry queued=0)
+2026-12-14 21:59:36.275 BOARD |  2000.365 Sensor   rec #400 T=30.35 C RH=77.9 % lux=0.5 ps=4 door=0 shocks=0 q=1
+2026-12-14 21:59:41.358 BOARD |  2005.135 Comm     link: no answer from bridge/broker (is serial_link.py running?)
+2026-12-14 21:59:41.358 BOARD |  2005.135 Comm     offline: retry in 4 s (published ok=484 fail=0, telemetry queued=1)
+2026-12-14 21:59:41.358 BOARD |  2005.284 Sensor   rec #401 T=30.30 C RH=77.9 % lux=0.6 ps=0 door=0 shocks=0 q=2
+2026-12-14 21:59:45.913 BOARD |  2010.013 Health   health: heap free 33232 min 33232 | stack free (words) Ctl 258 Mot 282 Sen 322 Com 764 Hlt 322 | q tel 2 out 0 | uart ovr 0 | faults 0x00
+2026-12-14 21:59:46.416 BOARD |  2010.365 Sensor   rec #402 T=30.31 C RH=77.9 % lux=0.6 ps=3 door=0 shocks=0 q=3
+2026-12-14 21:59:48.453 BOARD |  2012.375 Control  button LEFT: indicator -> OFF (LOCAL)
+2026-12-14 21:59:48.454 BOARD |  2012.524 Comm     link: no answer from bridge/broker (is serial_link.py running?)
+2026-12-14 21:59:48.454 BOARD |  2012.524 Comm     offline: retry in 8 s (published ok=484 fail=0, telemetry queued=3)
+2026-12-14 21:59:49.965 BOARD |  2013.633 Control  button LEFT: indicator -> ON (LOCAL)
+2026-12-14 21:59:50.967 BOARD |  2014.892 Control  button LEFT: indicator -> BLINK (LOCAL)
+2026-12-14 21:59:51.481 BOARD |  2015.284 Sensor   rec #403 T=30.33 C RH=78.0 % lux=0.5 ps=0 door=0 shocks=0 q=4
+2026-12-14 21:59:51.997 BOARD |  2015.853 Control  button LEFT: indicator -> AUTO (LOCAL)
+2026-12-14 21:59:56.607 BOARD |  2020.365 Sensor   rec #404 T=30.35 C RH=78.1 % lux=0.8 ps=0 door=0 shocks=0 q=5
+2026-12-14 21:59:59.662 BOARD |  2023.630 Comm     link: no answer from bridge/broker (is serial_link.py running?)
+2026-12-14 21:59:59.662 BOARD |  2023.630 Comm     offline: retry in 16 s (published ok=484 fail=0, telemetry queued=5)
+2026-12-14 22:00:01.192 BOARD |  2025.284 Sensor   rec #405 T=30.35 C RH=78.1 % lux=0.6 ps=0 door=0 shocks=0 q=6
+2026-12-14 22:00:04 F-03: restarting the bridge

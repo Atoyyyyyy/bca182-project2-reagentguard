@@ -1,0 +1,26 @@
+Processing rt_spark (platform: ststm32@20.0.0; board: black_f407zg; framework: stm32cube)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+ReagentGuard: GROUP_ID 'reagentguard' from backend/.env
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/black_f407zg.html
+PLATFORM: ST STM32 (20.0.0) > Black STM32F407ZG
+HARDWARE: STM32F407ZGT6 168MHz, 128KB RAM, 1MB Flash
+DEBUG: Current (stlink) External (blackmagic, cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-stm32cubef4 @ 1.28.3 
+ - tool-ldscripts-ststm32 @ 0.3.0 
+ - toolchain-gccarmnoneeabi @ 1.70201.0 (7.2.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain, Compatibility ~ soft
+Found 62 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- coreJSON
+|-- coreMQTT
+|-- FreeRTOS
+Building in release mode
+Checking size .pio\build\rt_spark\firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [======    ]  58.4% (used 76576 bytes from 131072 bytes)
+Flash: [=         ]   5.7% (used 59896 bytes from 1048576 bytes)
+========================= [SUCCESS] Took 3.35 seconds =========================

@@ -1,0 +1,128 @@
+[
+  {
+    "topic": "bca182/reagentguard/telemetry",
+    "qos": 1,
+    "retain": false,
+    "pc_rx": "2026-12-14 22:05:48",
+    "payload": {
+      "v": 1,
+      "device_id": "spark-reagentguard-01",
+      "boot_id": 2800600158,
+      "seq": 37,
+      "timestamp": 1797257147991,
+      "time_valid": true,
+      "uptime_ms": 185283,
+      "window_ms": 5000,
+      "temperature_c": 30.42,
+      "humidity_pct": 77.4,
+      "light_lux": 0.6,
+      "proximity": 0,
+      "proximity_max": 3,
+      "accel_g": {
+        "x": -0.044,
+        "y": 0.053,
+        "z": 1.039
+      },
+      "gyro_dps": {
+        "x": -0.18,
+        "y": -1.16,
+        "z": -0.43
+      },
+      "vib_rms_g": 0.0202,
+      "peak_g": 0.025,
+      "tilt_deg": 0.0,
+      "door_open": false,
+      "shock_count": 0,
+      "sensor_ok": {
+        "aht10": true,
+        "ap3216c": true,
+        "icm20608": true
+      },
+      "dropped": 0
+    }
+  },
+  {
+    "topic": "bca182/reagentguard/telemetry",
+    "qos": 1,
+    "retain": false,
+    "pc_rx": "2026-12-14 22:05:53",
+    "payload": {
+      "v": 1,
+      "device_id": "spark-reagentguard-01",
+      "boot_id": 2800600158,
+      "seq": 38,
+      "timestamp": 1797257152991,
+      "time_valid": true,
+      "uptime_ms": 190283,
+      "window_ms": 5000,
+      "temperature_c": 30.41,
+      "humidity_pct": 77.4,
+      "light_lux": 0.1,
+      "proximity": 5,
+      "proximity_max": 5,
+      "accel_g": {
+        "x": -0.043,
+        "y": 0.053,
+        "z": 1.038
+      },
+      "gyro_dps": {
+        "x": -0.18,
+        "y": -1.22,
+        "z": -0.43
+      },
+      "vib_rms_g": 0.0201,
+      "peak_g": 0.026,
+      "tilt_deg": 0.0,
+      "door_open": false,
+      "shock_count": 0,
+      "sensor_ok": {
+        "aht10": true,
+        "ap3216c": true,
+        "icm20608": true
+      },
+      "dropped": 0
+    }
+  },
+  {
+    "topic": "bca182/reagentguard/telemetry",
+    "qos": 1,
+    "retain": false,
+    "pc_rx": "2026-12-14 22:05:58",
+    "payload": {
+      "v": 1,
+      "device_id": "spark-reagentguard-01",
+      "boot_id": 2800600158,
+      "seq": 39,
+      "timestamp": 1797257157991,
+      "time_valid": true,
+      "uptime_ms": 195283,
+      "window_ms": 5000,
+      "temperature_c": 30.4,
+      "humidity_pct": 77.4,
+      "light_lux": 0.6,
+      "proximity": 0,
+      "proximity_max": 7,
+      "accel_g": {
+        "x": -0.043,
+        "y": 0.053,
+        "z": 1.038
+      },
+      "gyro_dps": {
+        "x": -0.24,
+        "y": -1.22,
+        "z": -0.49
+      },
+      "vib_rms_g": 0.0201,
+      "peak_g": 0.025,
+      "tilt_deg": 0.0,
+      "door_open": false,
+      "shock_count": 0,
+      "sensor_ok": {
+        "aht10": true,
+        "ap3216c": true,
+        "icm20608": true
+      },
+      "dropped": 0
+    }
+  }
+]
