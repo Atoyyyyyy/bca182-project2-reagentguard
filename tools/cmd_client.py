@@ -134,6 +134,7 @@ def negative_suite(cl: Client):
     ok = got == "DUPLICATE_ID"
     rows.append(("duplicate cmd_id", "DUPLICATE_ID", got, "PASS" if ok else "FAIL"))
     print(f"{'PASS' if ok else 'FAIL'}  {'duplicate cmd_id':20s} expected DUPLICATE_ID     got {got}")
+    cl.send("indicator", {"mode": "AUTO"})   # restore the normal status display after the suite
     out = ROOT / "tests" / "results" / f"negative_{dt.datetime.now():%Y%m%d_%H%M%S}.csv"
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", newline="", encoding="utf-8") as f:
