@@ -9,7 +9,7 @@ from pathlib import Path
 
 BUCKET = "bca182"
 DS = {"type": "influxdb", "uid": "influxdb"}
-TEMP_HIGH_C, RH_HIGH_PCT, DOOR_OPEN_LUX, PROX_NEAR = 32, 90, 50, 400
+TEMP_HIGH_C, RH_HIGH_PCT, DOOR_OPEN_LUX, PROX_NEAR = 32, 90, 10, 150
 
 _panels = []
 _id = [0]

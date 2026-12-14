@@ -531,7 +531,7 @@
       "id": 8,
       "type": "timeseries",
       "title": "Ambient light (door open = bright)",
-      "description": "AP3216C ALS, sampled every 1 s. Door is OPEN when light > 50 lux for 2 samples",
+      "description": "AP3216C ALS, sampled every 1 s. Door is OPEN when light > 10 lux for 2 samples",
       "datasource": {
         "type": "influxdb",
         "uid": "influxdb"
@@ -582,7 +582,7 @@
               },
               {
                 "color": "orange",
-                "value": 50
+                "value": 10
               }
             ]
           }
@@ -664,7 +664,7 @@
       "id": 9,
       "type": "timeseries",
       "title": "Proximity (hand at the cabinet entrance)",
-      "description": "AP3216C PS counts 0-1023, sampled every 1 s. ACCESS event above 400",
+      "description": "AP3216C PS counts 0-1023, sampled every 1 s. ACCESS event above 150",
       "datasource": {
         "type": "influxdb",
         "uid": "influxdb"
@@ -707,7 +707,7 @@
               },
               {
                 "color": "orange",
-                "value": 400
+                "value": 150
               }
             ]
           }

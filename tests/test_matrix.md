@@ -17,8 +17,8 @@ Handout categories: onboard peripherals, FreeRTOS behaviour, telemetry/persisten
 | P-01 | I2C2 scan at boot | `0x1E` (AP3216C) and `0x68` (ICM-20608) present | | | serial log |
 | P-02 | ICM WHO_AM_I | `0xAF` | | | serial log |
 | P-03 | AHT21: board at rest, then warm finger on the sensor 20 s | T and RH rise; returns after release; TEMP_HIGH event if > 32 °C | | | Grafana + log |
-| P-04 | AP3216C light: cover sensor → uncover / phone torch | lux drops near 0 → rises; DOOR_OPEN / DOOR_CLOSED events | | | Grafana |
-| P-05 | AP3216C proximity: hand at 2–3 cm, 3× | proximity > 400 each time; ACCESS event | | | Grafana |
+| P-04 | AP3216C light: phone torch over the sensor ≥ 3 s, then off | lux > 10 → DOOR_OPEN event; back below → DOOR_CLOSED | | | Grafana |
+| P-05 | AP3216C proximity: palm over the sensor (~1 cm), 3× | proximity > 150 each time; ACCESS event | | | Grafana |
 | P-06 | ICM: board flat | accel z ≈ 1.0 g, x,y ≈ 0 | | | telemetry |
 | P-07 | ICM: tap the board firmly | SHOCK event, peak_g > 0.5, alarm beep (armed) | | | log + video |
 | P-08 | ICM: tilt > 15° for 3 s, then back | TILT then TILT_CLEAR events | | | log |

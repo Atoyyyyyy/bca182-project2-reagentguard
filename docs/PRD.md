@@ -132,9 +132,9 @@ Remote control: "focus mode" indicator, break-reminder buzzer, display page.
 |---|---|---|---|
 | `TEMP_HIGH_C` | **32.0 °C** (v0.3; was 30.0) | 0.5 °C | Measured room baseline on 2026-12-14 was 29.4 °C, so 30 °C would false-alarm. Demo: warm finger. Production value depends on the reagent spec |
 | `RH_HIGH_PCT` | **90 %RH** (v0.3; was 70) | 2 %RH | Measured room baseline was 83.6 %RH (tropical climate), so 70 %RH would alarm constantly. Demo: breathe on the sensor |
-| `DOOR_OPEN_LUX` | **TBD-CAL** (≈ 5× the closed-cabinet baseline) | 2 consecutive samples | Calibrate inside the actual box |
+| `DOOR_OPEN_LUX` | **10 lux** (calibrated 2026-12-14) | 2 consecutive samples | Measured: room light 0.3–0.7 lux at the sensor, phone torch 19.7–27.3 lux. The demo simulates "door opened" with the torch. Re-calibrate inside a real cabinet |
 | `DOOR_OPEN_TOO_LONG_S` | 60 s | — | Starts a reminder beep every 10 s |
-| `PROX_NEAR` | **TBD-CAL** counts | 2 consecutive samples | Calibrate with a hand at about 2–3 cm |
+| `PROX_NEAR` | **150 counts** (calibrated 2026-12-14) | 2 consecutive samples | Measured: idle 0–10, hand hovering 2–3 cm ≈ 20, palm over the sensor 298–343. So "near" means a hand within about 1 cm |
 | `SHOCK_G` | 0.5 g deviation from 1 g | 2 s lockout | Evaluated on each 20 ms motion sample |
 | `TILT_DEG` | 15° from the calibrated rest vector | Sustained 2 s | Rest vector is captured at boot or with a long press |
 
@@ -918,7 +918,7 @@ Fill the **Observed** and **P/F** columns during testing. Every test logs eviden
 | T-PER-01 | FR-4 | Room baseline, 2 min | Plausible T and RH with units and timestamps, varying slightly | | |
 | T-PER-02 | FR-4 | Finger or breath on the AHT10 for 30 s | T rises ≥ 1 °C, RH rises. Returns to baseline | | |
 | T-PER-03 | FR-5, FR-7 | Cover the sensor / open the box / shine a flashlight, 3 cycles | lux ≈ 0 when covered, ≥ 10× rise when lit. `DOOR_OPEN` events 3/3 | | |
-| T-PER-04 | FR-5, FR-7 | Hand at ~2 cm vs none, 5 cycles | Proximity crosses `PROX_NEAR` 5/5 | | |
+| T-PER-04 | FR-5, FR-7 | Palm over the sensor vs none, 5 cycles | Proximity crosses `PROX_NEAR` 5/5 | | |
 | T-PER-05 | FR-6 | Board flat, still | accel z ≈ +1 g (± 0.05), x,y ≈ 0. Gyro ≈ 0 (bias recorded) | | |
 | T-PER-06 | FR-6 | Rotate 90° about the silkscreen X axis | The gravity component moves to the expected axis. `tilt_deg` ≈ 90 ± 5 | | |
 | T-PER-07 | FR-6, FR-7 | Tap the table/board, 5 times | 5 `SHOCK` events. Buzzer chirps if armed | | |

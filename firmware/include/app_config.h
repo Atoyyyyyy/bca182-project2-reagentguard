@@ -20,11 +20,11 @@
 #define TEMP_HYST_C            0.5f
 #define RH_HIGH_PCT            90.0f   /* %RH; room is ~83 %RH (tropical), a breath exceeds 90 */
 #define RH_HYST_PCT            2.0f
-#define DOOR_OPEN_LUX          50.0f   /* TBD-CAL: about 5x the closed-cabinet reading */
+#define DOOR_OPEN_LUX          10.0f   /* calibrated 2026-12-14: room 0.3-0.7 lux, phone torch 19.7-27.3 lux */
 #define DOOR_CONSEC            2       /* consecutive 1 s samples to change door state */
 #define DOOR_OPEN_TOO_LONG_S   60      /* then a reminder beep ... */
 #define DOOR_REMINDER_EVERY_S  10      /* ... every 10 s while still open */
-#define PROX_NEAR              400     /* TBD-CAL: AP3216C PS counts (0..1023), hand at 2-3 cm */
+#define PROX_NEAR              150     /* calibrated 2026-12-14: idle 0-10, hover 2-3 cm ~20, palm over sensor 298-343 */
 #define PROX_CONSEC            2
 #define SHOCK_G                0.5f    /* | |a| - 1 g | above this = shock */
 #define SHOCK_LOCKOUT_MS       2000
