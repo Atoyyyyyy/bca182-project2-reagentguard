@@ -1227,3 +1227,65 @@
 2026-12-15 10:09:16.084 BOARD |  2250.365 Sensor   rec #450 T=29.41 C RH=83.4 % lux=0.4 ps=4 door=0 shocks=0 q=1
 2026-12-15 10:09:21.004 BOARD |  2255.284 Sensor   rec #451 T=29.41 C RH=83.3 % lux=0.6 ps=7 door=0 shocks=0 q=1
 2026-12-15 10:09:26.085 BOARD |  2260.365 Sensor   rec #452 T=29.42 C RH=83.3 % lux=0.3 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:09:31.004 BOARD |  2265.284 Sensor   rec #453 T=29.43 C RH=83.4 % lux=0.4 ps=4 door=0 shocks=0 q=1
+2026-12-15 10:09:36.085 BOARD |  2270.365 Sensor   rec #454 T=29.43 C RH=83.4 % lux=0.5 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:09:41.004 BOARD |  2275.284 Sensor   rec #455 T=29.44 C RH=83.3 % lux=0.3 ps=8 door=0 shocks=0 q=1
+2026-12-15 10:09:45.740 BOARD |  2280.013 Health   health: heap free 33232 min 33232 | stack free (words) Ctl 258 Mot 282 Sen 322 Com 778 Hlt 322 | q tel 0 out 0 | uart ovr 0 | faults 0x00
+2026-12-15 10:09:46.086 BOARD |  2280.365 Sensor   rec #456 T=29.43 C RH=83.3 % lux=0.4 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:09:51.005 BOARD |  2285.284 Sensor   rec #457 T=29.44 C RH=83.2 % lux=0.4 ps=3 door=0 shocks=0 q=1
+2026-12-15 10:09:56.087 BOARD |  2290.365 Sensor   rec #458 T=29.43 C RH=83.2 % lux=0.3 ps=3 door=0 shocks=0 q=1
+2026-12-15 10:10:01.006 BOARD |  2295.284 Sensor   rec #459 T=29.44 C RH=83.2 % lux=0.6 ps=8 door=0 shocks=0 q=1
+2026-12-15 10:10:06.088 BOARD |  2300.365 Sensor   rec #460 T=29.43 C RH=83.2 % lux=0.3 ps=4 door=0 shocks=0 q=1
+2026-12-15 10:10:11.007 BOARD |  2305.284 Sensor   rec #461 T=29.43 C RH=83.1 % lux=0.5 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:10:15.742 BOARD |  2310.013 Health   health: heap free 33232 min 33232 | stack free (words) Ctl 258 Mot 282 Sen 322 Com 778 Hlt 322 | q tel 0 out 0 | uart ovr 0 | faults 0x00
+2026-12-15 10:10:16.088 BOARD |  2310.365 Sensor   rec #462 T=29.44 C RH=83.1 % lux=0.4 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:10:21.007 BOARD |  2315.284 Sensor   rec #463 T=29.43 C RH=83.1 % lux=0.6 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:10:26.089 BOARD |  2320.365 Sensor   rec #464 T=29.44 C RH=83.1 % lux=0.4 ps=7 door=0 shocks=0 q=1
+2026-12-15 10:10:31.008 BOARD |  2325.284 Sensor   rec #465 T=29.45 C RH=83.2 % lux=0.2 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:10:36.089 BOARD |  2330.365 Sensor   rec #466 T=29.44 C RH=83.2 % lux=0.1 ps=3 door=0 shocks=0 q=1
+2026-12-15 10:10:41.008 BOARD |  2335.284 Sensor   rec #467 T=29.44 C RH=83.2 % lux=0.6 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:10:45.744 BOARD |  2340.013 Health   health: heap free 33232 min 33232 | stack free (words) Ctl 258 Mot 282 Sen 322 Com 778 Hlt 322 | q tel 0 out 0 | uart ovr 0 | faults 0x00
+2026-12-15 10:10:46.090 BOARD |  2340.365 Sensor   rec #468 T=29.45 C RH=83.3 % lux=0.5 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:10:51.009 BOARD |  2345.284 Sensor   rec #469 T=29.44 C RH=83.2 % lux=0.1 ps=4 door=0 shocks=0 q=1
+2026-12-15 10:10:56.091 BOARD |  2350.365 Sensor   rec #470 T=29.44 C RH=83.2 % lux=0.4 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:11:01.010 BOARD |  2355.284 Sensor   rec #471 T=29.43 C RH=83.2 % lux=0.3 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:11:06.091 BOARD |  2360.365 Sensor   rec #472 T=29.44 C RH=83.2 % lux=0.3 ps=1 door=0 shocks=0 q=1
+2026-12-15 10:11:11.010 BOARD |  2365.284 Sensor   rec #473 T=29.44 C RH=83.2 % lux=0.4 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:11:15.746 BOARD |  2370.013 Health   health: heap free 33232 min 33232 | stack free (words) Ctl 258 Mot 282 Sen 322 Com 778 Hlt 322 | q tel 0 out 0 | uart ovr 0 | faults 0x00
+2026-12-15 10:11:16.092 BOARD |  2370.365 Sensor   rec #474 T=29.44 C RH=83.2 % lux=0.3 ps=3 door=0 shocks=0 q=1
+2026-12-15 10:11:21.011 BOARD |  2375.284 Sensor   rec #475 T=29.45 C RH=83.3 % lux=0.3 ps=3 door=0 shocks=0 q=1
+2026-12-15 10:11:26.093 BOARD |  2380.365 Sensor   rec #476 T=29.46 C RH=83.3 % lux=0.3 ps=4 door=0 shocks=0 q=1
+2026-12-15 10:11:31.012 BOARD |  2385.284 Sensor   rec #477 T=29.46 C RH=83.3 % lux=0.4 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:11:36.093 BOARD |  2390.365 Sensor   rec #478 T=29.45 C RH=83.3 % lux=0.4 ps=4 door=0 shocks=0 q=1
+2026-12-15 10:11:41.012 BOARD |  2395.284 Sensor   rec #479 T=29.47 C RH=83.4 % lux=0.4 ps=5 door=0 shocks=0 q=1
+2026-12-15 10:11:45.748 BOARD |  2400.013 Health   health: heap free 33232 min 33232 | stack free (words) Ctl 258 Mot 282 Sen 322 Com 778 Hlt 322 | q tel 0 out 0 | uart ovr 0 | faults 0x00
+2026-12-15 10:11:46.094 BOARD |  2400.365 Sensor   rec #480 T=29.47 C RH=83.4 % lux=0.6 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:11:51.013 BOARD |  2405.284 Sensor   rec #481 T=29.47 C RH=83.4 % lux=0.6 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:11:56.094 BOARD |  2410.365 Sensor   rec #482 T=29.46 C RH=83.4 % lux=0.4 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:12:01.014 BOARD |  2415.284 Sensor   rec #483 T=29.47 C RH=83.4 % lux=0.5 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:12:06.096 BOARD |  2420.365 Sensor   rec #484 T=29.50 C RH=83.5 % lux=0.5 ps=5 door=0 shocks=0 q=1
+2026-12-15 10:12:11.014 BOARD |  2425.284 Sensor   rec #485 T=29.48 C RH=83.4 % lux=0.3 ps=8 door=0 shocks=0 q=1
+2026-12-15 10:12:15.750 BOARD |  2430.013 Health   health: heap free 33232 min 33232 | stack free (words) Ctl 258 Mot 282 Sen 322 Com 778 Hlt 322 | q tel 0 out 0 | uart ovr 0 | faults 0x00
+2026-12-15 10:12:16.096 BOARD |  2430.365 Sensor   rec #486 T=29.49 C RH=83.5 % lux=0.6 ps=11 door=0 shocks=0 q=1
+2026-12-15 10:12:21.015 BOARD |  2435.284 Sensor   rec #487 T=29.48 C RH=83.4 % lux=0.4 ps=8 door=0 shocks=0 q=1
+2026-12-15 10:12:26.096 BOARD |  2440.365 Sensor   rec #488 T=29.48 C RH=83.4 % lux=0.4 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:12:31.015 BOARD |  2445.284 Sensor   rec #489 T=29.49 C RH=83.4 % lux=0.4 ps=1 door=0 shocks=0 q=1
+2026-12-15 10:12:36.097 BOARD |  2450.365 Sensor   rec #490 T=29.50 C RH=83.5 % lux=0.1 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:12:41.016 BOARD |  2455.284 Sensor   rec #491 T=29.51 C RH=83.5 % lux=0.4 ps=8 door=0 shocks=0 q=1
+2026-12-15 10:12:45.752 BOARD |  2460.013 Health   health: heap free 33232 min 33232 | stack free (words) Ctl 258 Mot 282 Sen 322 Com 778 Hlt 322 | q tel 0 out 0 | uart ovr 0 | faults 0x00
+2026-12-15 10:12:46.098 BOARD |  2460.365 Sensor   rec #492 T=29.51 C RH=83.5 % lux=0.3 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:12:51.017 BOARD |  2465.284 Sensor   rec #493 T=29.51 C RH=83.5 % lux=0.1 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:12:56.098 BOARD |  2470.365 Sensor   rec #494 T=29.50 C RH=83.4 % lux=0.3 ps=4 door=0 shocks=0 q=1
+2026-12-15 10:13:01.017 BOARD |  2475.284 Sensor   rec #495 T=29.50 C RH=83.4 % lux=0.4 ps=1 door=0 shocks=0 q=1
+2026-12-15 10:13:06.099 BOARD |  2480.365 Sensor   rec #496 T=29.51 C RH=83.4 % lux=0.4 ps=7 door=0 shocks=0 q=1
+2026-12-15 10:13:11.018 BOARD |  2485.284 Sensor   rec #497 T=29.51 C RH=83.3 % lux=0.4 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:13:15.754 BOARD |  2490.013 Health   health: heap free 33232 min 33232 | stack free (words) Ctl 258 Mot 282 Sen 322 Com 778 Hlt 322 | q tel 0 out 0 | uart ovr 0 | faults 0x00
+2026-12-15 10:13:16.100 BOARD |  2490.365 Sensor   rec #498 T=29.50 C RH=83.3 % lux=0.1 ps=4 door=0 shocks=0 q=1
+2026-12-15 10:13:21.018 BOARD |  2495.284 Sensor   rec #499 T=29.52 C RH=83.3 % lux=0.4 ps=3 door=0 shocks=0 q=1
+2026-12-15 10:13:26.100 BOARD |  2500.365 Sensor   rec #500 T=29.52 C RH=83.3 % lux=0.3 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:13:31.019 BOARD |  2505.284 Sensor   rec #501 T=29.53 C RH=83.3 % lux=0.1 ps=1 door=0 shocks=0 q=1
+2026-12-15 10:13:36.101 BOARD |  2510.365 Sensor   rec #502 T=29.52 C RH=83.3 % lux=0.2 ps=1 door=0 shocks=0 q=1
+2026-12-15 10:13:41.020 BOARD |  2515.284 Sensor   rec #503 T=29.52 C RH=83.3 % lux=0.2 ps=7 door=0 shocks=0 q=1
+2026-12-15 10:13:45.756 BOARD |  2520.013 Health   health: heap free 33232 min 33232 | stack free (words) Ctl 258 Mot 282 Sen 322 Com 778 Hlt 322 | q tel 0 out 0 | uart ovr 0 | faults 0x00
+2026-12-15 10:13:46.102 BOARD |  2520.365 Sensor   rec #504 T=29.53 C RH=83.3 % lux=0.2 ps=0 door=0 shocks=0 q=1
+2026-12-15 10:13:51.020 BOARD |  2525.284 Sensor   rec #505 T=29.53 C RH=83.4 % lux=0.3 ps=0 door=0 shocks=0 q=1
