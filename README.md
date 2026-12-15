@@ -206,7 +206,7 @@ firmware/   platformio.ini, include/ (FreeRTOSConfig.h, app_config.h, board.h, s
             src/ (tasks, drivers, link), lib/ (FreeRTOS, coreMQTT, coreJSON), scripts/
 backend/    docker-compose.yml, .env.example, mosquitto/, ingest/, grafana/
 bridge/     serial_link.py (USART1 <-> broker TCP)
-tools/      make_secrets.py, cmd_client.py, continuity_report.py, demo_watch.py, alert_watch.py
+tools/      make_secrets.py, cmd_client.py, continuity_report.py, demo_watch.py, alert_watch.py, mqtt_view.py
 tests/      test_matrix.md, results/
 docs/       PRD.md, RT-Spark schematic
 ```
