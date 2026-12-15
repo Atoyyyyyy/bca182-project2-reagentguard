@@ -157,11 +157,9 @@ The simpler AT-command mode is not reachable: the module's UART pins land on PB1
 
 Pin assignments come from the official RT-Spark HW1.1 schematic (`docs/RT-Spark_schematic_HW1.1.pdf`) and the RT-Thread BSP. Every pin we use was then confirmed on the real board by an observed effect (test P-13). The full inventory, with the pins of the modules we did not use, is in `docs/PRD.md` §3.
 
-![RT-Spark board, front](../../img/de62e3b1-e0d7-4927-b497-10602edabbd5.jpg)
+![RT-Spark board, annotated](../../img/board_annotated.jpg)
 
-*Figure 1. The RT-Spark board used in this project (front).*
-
-> 📷 **TO ADD:** an annotated photo with the sensors, buttons, LED, buzzer and RW007 labelled.
+*Figure 1. The RT-Spark board used in this project, with the parts the firmware uses (colour = role). The AHT21 and AP3216C positions were confirmed with breath and fingertip tests. The ICM-20608 position is taken from the X/Y/Z axis mark printed next to it.*
 
 ### 3.1 Fitted modules: use, evidence, and limitations
 
@@ -171,7 +169,7 @@ Pin assignments come from the official RT-Spark HW1.1 schematic (`docs/RT-Spark_
 | **AP3216C** light/proximity | Hardware I2C2, addr 0x1E (shared bus) | SCL PF1, SDA PF0 | Door open (light), hand at entrance (proximity), every 1 s | Found in the I2C2 scan. Torch: `DOOR_OPEN` 87.5 lux / `DOOR_CLOSED` 0.4 lux, repeated 4×. Proximity `ACCESS` 1023 counts, 3 of 3 attempts (P-04, P-05) |
 | **ICM-20608-G** accel/gyro | Hardware I2C2, addr 0x68 (shared bus) | SCL PF1, SDA PF0 | Shock and tilt at 50 Hz, ±4 g, ±2000 °/s | `WHO_AM_I = 0xAF`. At rest (−0.04, 0.05, 1.04) g. Tap: `SHOCK` 0.545–0.77 g. Tilt: `TILT` 41.4° → `TILT_CLEAR` (P-02, P-06–P-08) |
 | **Buttons** UP/DOWN/LEFT/RIGHT | GPIO, active-low, EXTI falling edge | PC5 / PC1 / PC0 / PC4 | Local input (§8.2) | All four logged with their actions (P-09–P-12) |
-| **User LED** D4 (red/blue pair) | GPIO, active-low | Red PF12, Blue PF11 | Status and command indicator | Seen by eye in every mode. Output register read with the debugger (C-01) |
+| **User LED** D4 (red/blue pair) | GPIO, active-low | Red PF12, Blue PF11 | Status and command indicator | Seen by eye in every mode. Output register read with the debugger (C-01). The schematic and firmware call PF11 "blue", but on this board that channel glows yellow-green (Figure 12f) |
 | **Buzzer** (active) | GPIO, active-high, via an SS8050 transistor | PB0 | Alarms, reminders, remote BEEP/LOCATE | Heard on remote BEEP (C-02) and on alarms (P-07, P-10) |
 | **ST-LINK/V2-1** (on board) | SWD + USART1 virtual COM port, 115200 baud | PA13/PA14, PA9/PA10 | Flashing, serial diagnostics, and the MQTT byte link | `Verified OK` upload. Every log in `tests/results/` came through it |
 | **Clocks** | HSE 8 MHz crystal, PLL | PH0/PH1 | SYSCLK 168 MHz | Boot log: `SYSCLK 168000000 Hz (HSE 8 MHz + PLL)` |
@@ -206,7 +204,13 @@ At boot the firmware scans I2C2 and logs `I2C2 scan: 0x10 0x1E 0x68`:
 | Libraries | coreMQTT v2.3.1, coreJSON v3.3.0 (no `malloc`) |
 | Final build | `SUCCESS`, no warnings. RAM 58.4 % (76,576 B), Flash 5.7 % (59,896 B) |
 
-> 📷 **TO ADD:** screenshot of `pio run` (memory usage) and `pio run -t upload` (`Verified OK`). The text output is in `tests/results/build_20261214.txt`.
+![pio run](../../tests/results/screenshots/07_pio_build.png)
+
+*Figure 2. `pio run` on 2026-12-15: `framework: stm32cube`, coreJSON, coreMQTT and FreeRTOS in the dependency graph, RAM 58.4 %, Flash 5.7 %, `SUCCESS`.*
+
+![pio run -t upload](../../tests/results/screenshots/08_pio_upload.png)
+
+*Figure 3. `pio run -t upload` over the on-board ST-LINK: `Verified OK`, `SUCCESS`. The package list shows the upload tools that the ststm32 platform installs (two have "arduino" in their package names). The firmware itself is built with `framework = stm32cube` (Figure 2).*
 
 ### 4.2 Task set
 
@@ -350,7 +354,9 @@ Captured from the broker at 22:05:48 on 2026-12-14 (`tests/results/telemetry_sam
 | `timestamp` | Device time at the end of the 5 s window (ms since epoch, UTC). Only meaningful when `time_valid` is true |
 | Sensor values | Window means (temperature, RH, light), last value and window maximum (proximity), last raw sample plus derived values (motion) |
 
-> 📷 **TO ADD:** MQTT client screenshot (e.g. MQTT Explorer) showing the telemetry stream, a command with its `accepted` ack, and a `rejected` ack.
+![MQTT viewer](../../tests/results/screenshots/09_mqtt_viewer.png)
+
+*Figure 4. Live MQTT traffic at 09:34 on 2026-12-15, seen with `tools/mqtt_view.py` (operator account): telemetry (white), a valid `buzzer BEEP` command (cyan) answered with `accepted` and actual buzzer `BEEP` (green), and an invalid indicator mode `PURPLE` answered with `rejected` / `UNKNOWN_VALUE` (red). The status message after the first ack shows `reason: change`.*
 
 ### 5.3 Commands and acknowledgments
 
@@ -512,21 +518,27 @@ The dashboard (`BCA182 → ReagentGuard`) and its data source are provisioned fr
 No notification channel (e-mail, webhook) is configured. Alerts are shown in Grafana only.
 
 ![Dashboard overview](../../tests/results/screenshots/01_dashboard_overview.png)
-*Figure 2. Dashboard overview during the first 30-minute run with hands-on tests.*
+*Figure 5. Dashboard overview during the first 30-minute run with hands-on tests.*
 
 ![Sensor charts](../../tests/results/screenshots/02_sensor_charts.png)
-*Figure 3. Controlled changes on every sensor: breath (RH up to 100 %), torch (light), fingertip (proximity), taps and tilts (motion).*
+*Figure 6. Controlled changes on every sensor: breath (RH up to 100 %), torch (light), fingertip (proximity), taps and tilts (motion).*
 
 ![Events, commands, indicator](../../tests/results/screenshots/03_events_commands_indicator.png)
-*Figure 4. Recent events, the last 10 commands (requested vs actual), and the indicator state timeline with owner.*
+*Figure 7. Recent events, the last 10 commands (requested vs actual), and the indicator state timeline with owner.*
 
 ![Continuity and health](../../tests/results/screenshots/04_continuity_health.png)
-*Figure 5. Telemetry continuity (12 messages per minute), connectivity, and device health.*
+*Figure 8. Telemetry continuity (12 messages per minute), connectivity, and device health.*
 
 ![Alert firing](../../tests/results/screenshots/05_alerts_firing.png)
-*Figure 6. The "device silent" alert firing while the ingestion service was stopped (23:20:50).*
+*Figure 9. The "device silent" alert firing while the ingestion service was stopped (23:20:50).*
 
-> 📷 **TO ADD:** InfluxDB Data Explorer screenshot showing raw `env` records with timestamps. The same data is in `tests/results/influx_last_points_20261214.csv`.
+![Humidity alert firing](../../tests/results/screenshots/06_humidity_alert_firing.png)
+
+*Figure 10. The "humidity high" alert firing after a breath on the AHT21 (2026-12-15, 2 min 10 s after it started at 09:10:20).*
+
+![InfluxDB raw records](../../tests/results/screenshots/10_influxdb_raw.png)
+
+*Figure 11. InfluxDB Data Explorer, raw `env` records of the last 15 minutes (View Raw Data on). Each row is one 5 s telemetry record. 180 rows = 15 min × 12 per minute, so none is missing. `_time` is UTC: 01:32:50Z is 09:32:50 local. The same kind of data is in `tests/results/influx_last_points_20261214.csv`.*
 
 ---
 
@@ -581,6 +593,8 @@ A new press is only accepted after the button has been released for 50 ms. This 
 | Red flash every 2 s | Offline (sensing continues) |
 | Red solid | Door open |
 | Red fast blink | Alarm: temperature/RH high, tilt, or recent shock |
+
+"Blue" is the schematic and firmware name of the PF11 channel of D4. On this board that channel glows yellow-green (Figure 12f).
 
 | Buzzer pattern | Meaning |
 |---|---|
@@ -643,6 +657,10 @@ All tests ran on the real board on 2026-12-14; P-03 and P-05 were re-tested on t
 | AP3216C proximity | Fingertip over the sensor ≥ 2 s, 3× | First try: palm too high (peaks 46–119), then 2 of 3. Re-test: `ACCESS` 1023 at 09:16:14, 09:16:32 and 09:18:01, **3 of 3**. A tap shorter than 2 s is ignored by design (2 consecutive 1 s samples) |
 | ICM-20608 | Flat, tap, tilt > 15° | Rest (−0.043, 0.054, 1.037) g. `SHOCK` 0.545 g. `TILT` 41.4° → `TILT_CLEAR` 11.98° |
 | Buttons, LED, buzzer | Every button; remote commands | All four actions logged. LED modes seen by eye. Buzzer heard (alarm repeat + RIGHT silence verified at 21:45 and 21:47) |
+
+![Board in action](../../img/board_in_action.jpg)
+
+*Figure 12. The board in action on 2026-12-15, with the matching log entries. (f) The remote `indicator ON` was acknowledged with `led_blue=true`; the PF11 "blue" channel of D4 glows yellow-green on this board. Single photos: `img/photo_02`–`photo_08`.*
 
 ### 9.3 Command latency (10 trials, `tools/cmd_client.py trials -n 10`)
 
@@ -727,6 +745,7 @@ Reports: `tests/results/continuity_20261214_212529.md`, `continuity_20261214_223
 | Half-open link detection takes ~30 s | If the bridge dies silently, the board only notices at the MQTT keep-alive timeout | No data is lost (unacknowledged messages are resent, F-03), but the LED shows "online" for up to ~35 s |
 | Grafana temperature alert not seen Firing | The board's `TEMP_HIGH` alarm fired, but a fingertip kept the sensor above 32 °C for only ~16 s, so the Grafana rule reached Pending only | Same rule type as "humidity high", which fired. The room (28–30.5 °C) is close to the 32 °C limit; a real cabinet limit would be set from the reagent specification |
 | Proximity range | The AP3216C reports > 150 counts only with a fingertip within ~1 cm (3 of 3 when held ≥ 2 s; a palm higher up peaked at 119) | The threshold could be lowered for a real cabinet entrance, at the cost of more false triggers |
+| Door threshold assumes a dark cabinet | `DOOR_OPEN_LUX` = 10 lux was calibrated at night (room 0.3–0.7 lux). In daylight on an open desk the sensor reads about 9–12 lux, so the door state flaps and the 60 s reminder beeps | Inside a closed cabinet the reading is near 0 lux. For another location, re-calibrate the threshold (about 5× the closed-cabinet reading) |
 | Unknown device at I2C2 address 0x10 | Probably the audio codec on the shared bus, not identified | Not used. I2C2 accesses are mutex-protected |
 | Alert notifications | No SMTP or webhook in the lab | Alerts are visible in Grafana only |
 
@@ -773,8 +792,6 @@ python tools/continuity_report.py --minutes 30           # sustained-run report
 | Failure and recovery | `failure_tests_*.log`, `failure_f03_bridge_*.log`, `continuity_20261214_2152*.md` to `_220504.md` |
 | 30-minute runs and health | `continuity_20261214_212529.md`, `continuity_20261214_223625.md`, `health_and_skew_*.md` |
 | Alerts | `alerts_20261214_*.log`, `continuity_20261214_23*.md` |
-| Screenshots | `screenshots/01`–`05` |
-
-> **Before submitting, add:**
-> - **Photos:** the annotated board; the board in action (LED ON and BLINK; torch, fingertip, tilt and tap tests; a button press changing the LED).
-> - **Screenshots:** `pio run` / upload output, an MQTT client with telemetry + ack + rejection, the InfluxDB Data Explorer, and the GitHub commit history.
+| Re-test of P-03 / P-05 (2026-12-15) | `retest_p03_p05_20261215.md`, `serial_20261215_084920.log` |
+| Screenshots | `screenshots/01`–`10` |
+| Photos | `img/board_annotated.jpg`, `img/board_in_action.jpg`, `img/photo_01`–`photo_08` |
