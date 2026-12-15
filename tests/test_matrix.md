@@ -2,6 +2,7 @@
 
 Tested on the real RT-Spark board (ST-LINK VCP on COM3) on **2026-12-14, 20:48–22:36 (UTC+8)**, with the Docker
 backend (Mosquitto 2.0.20 with passwords and ACL, InfluxDB 2.7, Grafana 11.3, ingest service).
+P-03 and P-05 were re-tested on **2026-12-15, 09:10–09:18**.
 All evidence is in `tests/results/`. Times below are local times from the logs.
 Handout categories: onboard peripherals, FreeRTOS behaviour, telemetry/persistence, remote command, failure/recovery, sustained run.
 
@@ -10,7 +11,7 @@ Handout categories: onboard peripherals, FreeRTOS behaviour, telemetry/persisten
 | Category | Tests | Pass | Partial / pending |
 |---|---|---|---|
 | Build and platform | 3 | 3 | — |
-| Onboard peripherals | 13 | 11 | P-03 (TEMP_HIGH not reached), P-05 (2 of 3 attempts) |
+| Onboard peripherals | 13 | 13 | P-03 and P-05 passed on the 2026-12-15 re-test |
 | FreeRTOS behaviour | 4 | 4 | — |
 | Telemetry and persistence | 5 | 5 | — |
 | Remote command | 7 | 7 | — |
@@ -29,9 +30,9 @@ Handout categories: onboard peripherals, FreeRTOS behaviour, telemetry/persisten
 |---|---|---|---|---|---|
 | P-01 | I2C2 scan at boot | `0x1E` (AP3216C) and `0x68` (ICM-20608) present | `I2C2 scan: 0x10 0x1E 0x68`. 0x10 also answers; it is not used by this project (device TO VERIFY on the schematic) | Pass | serial log |
 | P-02 | ICM WHO_AM_I | `0xAF` | `WHO_AM_I=0xAF, expect 0xAF` | Pass | serial log |
-| P-03 | AHT21: breath / warm finger | T and RH rise; return after release; TEMP_HIGH if > 32 °C | Breath: RH 79 → 100 %, `RH_HIGH` 90.37 % at 21:01:13, `RH_OK` 87.98 % at 21:02:49. Temperature peaked at 31.83 °C (room 30.5 °C), so `TEMP_HIGH` was not reached | Partial | `demo_20261214_205726.csv`, `02_sensor_charts.png` |
+| P-03 | AHT21: breath / warm finger | T and RH rise; return after release; TEMP_HIGH if > 32 °C | Breath: RH 79 → 100 %, `RH_HIGH` 90.37 % at 21:01:13, `RH_OK` 87.98 % at 21:02:49. Temperature peaked at 31.83 °C (room 30.5 °C), so `TEMP_HIGH` was not reached. **Re-test 2026-12-15** (fingertip held on the sensor): `RH_HIGH` 90.12 % at 09:10:06, `TEMP_HIGH` 32.05 °C at 09:11:00 (peak 33.07 °C), `TEMP_OK` 31.30 °C at 09:11:16 (below the 31.5 °C hysteresis point), `RH_OK` 87.80 % at 09:13:32; all four also in InfluxDB | Pass | `demo_20261214_205726.csv`, `02_sensor_charts.png`, `retest_p03_p05_20261215.md` |
 | P-04 | AP3216C light: phone torch ≥ 3 s, then off | lux > 10 → DOOR_OPEN; back below → DOOR_CLOSED | `DOOR_OPEN` 87.48 lux at 21:02:22, `DOOR_CLOSED` 0.36 lux at 21:02:28; repeated 4 times | Pass | demo CSV, `02_sensor_charts.png` |
-| P-05 | AP3216C proximity: fingertip/palm ~1 cm, 3× | proximity > 150 each time; ACCESS event | Round 1 (palm higher up): peaks 46–119, no event. Round 2 (fingertip close): `ACCESS` 1023 at 21:08:39 and 189 at 21:08:45 (2 of 3 attempts) | Partial | demo CSV, Influx `proximity_max` |
+| P-05 | AP3216C proximity: fingertip/palm ~1 cm, 3× | proximity > 150 each time; ACCESS event | Round 1 (palm higher up): peaks 46–119, no event. Round 2 (fingertip close): `ACCESS` 1023 at 21:08:39 and 189 at 21:08:45 (2 of 3 attempts). **Re-test 2026-12-15** (fingertip held over the sensor ≥ 2 s, since an access needs 2 consecutive 1 s samples above 150): `ACCESS` 1023 at 09:16:14, 09:16:32 and 09:18:01 (3 of 3), all three in InfluxDB. A quick tap shorter than 2 s is ignored by design | Pass | demo CSV, Influx `proximity_max`, `retest_p03_p05_20261215.md` |
 | P-06 | ICM: board flat | accel z ≈ 1.0 g, x,y ≈ 0 | Rest vector (−0.043, 0.054, 1.037) g. The 4 % scale offset is removed by measuring vibration against the rest magnitude | Pass | serial log, telemetry |
 | P-07 | ICM: tap the board firmly | SHOCK event, peak_g > 0.5, alarm beep (armed) | `SHOCK` 0.545 g at 21:03:17 (armed, alarm burst) | Pass | serial log |
 | P-08 | ICM: tilt > 15° for 2 s, then back | TILT then TILT_CLEAR | `TILT` 41.4° at 21:03:04, `TILT_CLEAR` 11.98° at 21:03:06 (cleared below 12°); repeated many times during the demos | Pass | serial log, `02_sensor_charts.png` |
@@ -56,7 +57,7 @@ Handout categories: onboard peripherals, FreeRTOS behaviour, telemetry/persisten
 | T-02 | Same record in InfluxDB | env/light/motion/device points, ts_source=device | Latest points of all four measurements, tag `ts_source=device` | Pass | `influx_last_points_20261214.csv` |
 | T-03 | Grafana | all panels show data, units, legends, time picker works | All 16 panels populated for the 20:55–21:25 window | Pass | `screenshots/01`–`04` |
 | T-04 | Timestamp plausibility | `skew_ms` < 1000 ms | Run 1: 79 / 123 / 234 ms (min/mean/max, n=360). Run 2: 76 / 120 / 163 ms | Pass | `health_and_skew_*.md` |
-| T-05 | Grafana alerts: stop ingest; tap the board; breathe on the AHT21 | `device silent` fires after 30 s and clears; `shock detected` fires on a tap | `device silent` fired 3 times (22:58:10, 23:11:20, 23:20:50; 32–37 s after ingest stopped) and cleared 4–8 s after restart, with no telemetry lost (36/36, 60/60, 72/72). `shock detected` fired on two taps (23:04:55, 23:06:55) and cleared after 1 min. `humidity high` not shown: breath reached 88.0 % (limit 90 %); `temperature high` not reachable (room 30.5 °C), both rules evaluate live data without errors | Pass | `alerts_20261214_225733.log`, `alerts_20261214_230034_live.log`, `continuity_20261214_230027.md`, `continuity_20261214_231540.md`, `continuity_20261214_232517.md`, `screenshots/05_alerts_firing.png` |
+| T-05 | Grafana alerts: stop ingest; tap the board; breathe on the AHT21 | `device silent` fires after 30 s and clears; `shock detected` fires on a tap | `device silent` fired 3 times (22:58:10, 23:11:20, 23:20:50; 32–37 s after ingest stopped) and cleared 4–8 s after restart, with no telemetry lost (36/36, 60/60, 72/72). `shock detected` fired on two taps (23:04:55, 23:06:55) and cleared after 1 min. On 2026-12-15, `humidity high` went Pending at 09:10:10 (96.8 %), Firing at 09:10:20 (100 %) and Normal at 09:13:20 (89.6 %). `temperature high` went Pending at 09:11:00 (33.07 °C) and back to Normal at 09:11:10: the finger kept the sensor above 32 °C for only about 16 s, so just one 10 s evaluation saw it and the rule's 10 s `for` period was not met | Pass | `alerts_20261214_225733.log`, `alerts_20261214_230034_live.log`, `continuity_20261214_230027.md`, `continuity_20261214_231540.md`, `continuity_20261214_232517.md`, `retest_p03_p05_20261215.md`, `screenshots/05_alerts_firing.png`, `screenshots/06_humidity_alert_firing.png` |
 
 ## 5. Remote command (≥ 2 valid + rejections)
 | ID | Test / condition | Expected | Observed | Result | Evidence |

@@ -38,6 +38,7 @@ It uses them to detect storage-limit violations, cabinet door openings, hands at
 | Command latency | 10 of 10 trials accepted, median round trip 76.6 ms |
 | Invalid commands | 10 of 10 cases rejected with the expected reason |
 | Outages | Broker, ingestion service and serial link each recovered without reflashing and without data loss |
+| Verification matrix | 39 of 39 tests passed (§9.1) |
 
 Testing found five defects, and all were fixed and re-tested (§9.7).
 
@@ -167,7 +168,7 @@ Pin assignments come from the official RT-Spark HW1.1 schematic (`docs/RT-Spark_
 | Component | Interface | Pins | Project use | Evidence (on the real board) or limitation |
 |---|---|---|---|---|
 | **AHT21** temp/RH (the handout says AHT10; the schematic and board carry an AHT21 at the same address) | Software (bit-banged) I2C, addr 0x38. PE0/PE1 have no hardware-I2C function | SCL PE0, SDA PE1 | Cabinet temperature and RH every 2 s | Status 0x18 (calibrated) at boot. Breath test: RH 79 → 100 %, `RH_HIGH` at 90.37 % (P-03) |
-| **AP3216C** light/proximity | Hardware I2C2, addr 0x1E (shared bus) | SCL PF1, SDA PF0 | Door open (light), hand at entrance (proximity), every 1 s | Found in the I2C2 scan. Torch: `DOOR_OPEN` 87.5 lux / `DOOR_CLOSED` 0.4 lux, repeated 4×. Proximity `ACCESS` 1023 and 189 counts (P-04, P-05) |
+| **AP3216C** light/proximity | Hardware I2C2, addr 0x1E (shared bus) | SCL PF1, SDA PF0 | Door open (light), hand at entrance (proximity), every 1 s | Found in the I2C2 scan. Torch: `DOOR_OPEN` 87.5 lux / `DOOR_CLOSED` 0.4 lux, repeated 4×. Proximity `ACCESS` 1023 counts, 3 of 3 attempts (P-04, P-05) |
 | **ICM-20608-G** accel/gyro | Hardware I2C2, addr 0x68 (shared bus) | SCL PF1, SDA PF0 | Shock and tilt at 50 Hz, ±4 g, ±2000 °/s | `WHO_AM_I = 0xAF`. At rest (−0.04, 0.05, 1.04) g. Tap: `SHOCK` 0.545–0.77 g. Tilt: `TILT` 41.4° → `TILT_CLEAR` (P-02, P-06–P-08) |
 | **Buttons** UP/DOWN/LEFT/RIGHT | GPIO, active-low, EXTI falling edge | PC5 / PC1 / PC0 / PC4 | Local input (§8.2) | All four logged with their actions (P-09–P-12) |
 | **User LED** D4 (red/blue pair) | GPIO, active-low | Red PF12, Blue PF11 | Status and command indicator | Seen by eye in every mode. Output register read with the debugger (C-01) |
@@ -504,8 +505,8 @@ The dashboard (`BCA182 → ReagentGuard`) and its data source are provisioned fr
 | Alert | Fires when | Tested (T-05) |
 |---|---|---|
 | Device silent (critical) | Newest telemetry is older than 30 s (6 missed records) | Fired 3 times, 32–37 s after the ingestion service was stopped. Cleared 4–8 s after restart, with no telemetry lost |
-| Temperature high | Latest temperature > 32 °C for 10 s | Evaluates live data correctly. Not triggered: the room stayed at 30.5 °C |
-| Humidity high | Latest RH > 90 %RH for 10 s | Evaluates live data correctly. Breath on the sensor reached 88.0 % during the alert test (it reached 100 % in the earlier sensor test, before the rule existed) |
+| Temperature high | Latest temperature > 32 °C for 10 s | Went Pending at 33.07 °C (09:11:00, 2026-12-15) and back to Normal 10 s later: a fingertip kept the sensor above 32 °C for only ~16 s, so the 10 s `for` period was not met. The board's own `TEMP_HIGH` alarm fired |
+| Humidity high | Latest RH > 90 %RH for 10 s | Breath on the sensor (2026-12-15): Pending at 09:10:10 (96.8 %), Firing at 09:10:20 (100 %), Normal at 09:13:20 (89.6 %) |
 | Shock detected | A `SHOCK` event in the last minute | Fired on both taps and cleared after 1 minute |
 
 No notification channel (e-mail, webhook) is configured. Alerts are shown in Grafana only.
@@ -617,29 +618,29 @@ sequenceDiagram
 ## 9. Verification results
 
 Full matrix with every condition, expected and observed result, and evidence file: `tests/test_matrix.md`.
-All tests ran on the real board on 2026-12-14. Evidence is in `tests/results/`.
+All tests ran on the real board on 2026-12-14; P-03 and P-05 were re-tested on the morning of 2026-12-15 (`retest_p03_p05_20261215.md`). Evidence is in `tests/results/`.
 
 ### 9.1 Summary
 
-| Category (handout) | Tests | Pass | Partial |
+| Category (handout) | Tests | Pass | Notes |
 |---|---|---|---|
 | Build and platform | 3 | 3 | — |
-| Onboard peripherals | 13 | 11 | P-03 (temperature alarm not reached), P-05 (2 of 3 proximity attempts) |
+| Onboard peripherals | 13 | 13 | P-03 and P-05 passed on the 2026-12-15 re-test |
 | FreeRTOS task behaviour | 4 | 4 | — |
 | Telemetry and persistence (incl. alerts) | 5 | 5 | — |
 | Remote command | 7 | 7 | — |
 | Failure and recovery | 5 | 5 | — |
 | Sustained run | 2 | 2 | — |
-| **Total** | **39** | **37** | **2** |
+| **Total** | **39** | **39** | |
 
 ### 9.2 Onboard peripherals (controlled changes)
 
 | Sensor / module | Controlled input | Observed |
 |---|---|---|
-| AHT21 humidity | Breath on the sensor | 79 → 100 %RH, `RH_HIGH` 90.37 % at 21:01:13, `RH_OK` 87.98 % at 21:02:49 |
-| AHT21 temperature | Breath, warm finger | Rose from 30.5 to 31.83 °C. **The 32 °C alarm was not reached** (room too warm for the margin; a warm object is needed) |
+| AHT21 humidity | Breath on the sensor | 79 → 100 %RH, `RH_HIGH` 90.37 % at 21:01:13, `RH_OK` 87.98 % at 21:02:49. Re-test: `RH_HIGH` 90.12 % at 09:10:06, `RH_OK` 87.80 % at 09:13:32 |
+| AHT21 temperature | Fingertip held on the sensor | First try (room 30.5 °C): peak 31.83 °C, alarm not reached. Re-test with the finger exactly on the sensor: `TEMP_HIGH` 32.05 °C at 09:11:00 (peak 33.07 °C), `TEMP_OK` 31.30 °C at 09:11:16, below the 31.5 °C hysteresis point |
 | AP3216C light | Phone torch on/off, 4× | `DOOR_OPEN` 87.48 lux, `DOOR_CLOSED` 0.36 lux |
-| AP3216C proximity | Palm, then fingertip ~1 cm, 3× | Palm higher up: peaks 46–119 (below 150). Fingertip close: `ACCESS` 1023 and 189 counts. **2 of 3 attempts** |
+| AP3216C proximity | Fingertip over the sensor ≥ 2 s, 3× | First try: palm too high (peaks 46–119), then 2 of 3. Re-test: `ACCESS` 1023 at 09:16:14, 09:16:32 and 09:18:01, **3 of 3**. A tap shorter than 2 s is ignored by design (2 consecutive 1 s samples) |
 | ICM-20608 | Flat, tap, tilt > 15° | Rest (−0.043, 0.054, 1.037) g. `SHOCK` 0.545 g. `TILT` 41.4° → `TILT_CLEAR` 11.98° |
 | Buttons, LED, buzzer | Every button; remote commands | All four actions logged. LED modes seen by eye. Buzzer heard (alarm repeat + RIGHT silence verified at 21:45 and 21:47) |
 
@@ -724,8 +725,8 @@ Reports: `tests/results/continuity_20261214_212529.md`, `continuity_20261214_223
 | LCD, LED matrix, IR receiver, SPI flash, microSD not integrated | Not required by the scenario's core functions. Time went to the required sensor, MQTT, database and recovery work. No IR remote was available | Inventoried with pins and interfaces (§3.1, PRD §3). No on-board test was run for these modules |
 | No TLS | Plain MQTT on a private network | Per-account passwords and a topic ACL. Broker not exposed publicly |
 | Half-open link detection takes ~30 s | If the bridge dies silently, the board only notices at the MQTT keep-alive timeout | No data is lost (unacknowledged messages are resent, F-03), but the LED shows "online" for up to ~35 s |
-| Temperature alarm and alert not demonstrated | The room was 30.5 °C, and breath and a finger reached only 31.8 °C | Logic is shared with the RH path, which was demonstrated. A warm object would complete the test |
-| Proximity range | The AP3216C reports > 150 counts only with a fingertip within ~1 cm (2 of 3 attempts) | The threshold could be lowered for a real cabinet entrance, at the cost of more false triggers |
+| Grafana temperature alert not seen Firing | The board's `TEMP_HIGH` alarm fired, but a fingertip kept the sensor above 32 °C for only ~16 s, so the Grafana rule reached Pending only | Same rule type as "humidity high", which fired. The room (28–30.5 °C) is close to the 32 °C limit; a real cabinet limit would be set from the reagent specification |
+| Proximity range | The AP3216C reports > 150 counts only with a fingertip within ~1 cm (3 of 3 when held ≥ 2 s; a palm higher up peaked at 119) | The threshold could be lowered for a real cabinet entrance, at the cost of more false triggers |
 | Unknown device at I2C2 address 0x10 | Probably the audio codec on the shared bus, not identified | Not used. I2C2 accesses are mutex-protected |
 | Alert notifications | No SMTP or webhook in the lab | Alerts are visible in Grafana only |
 
